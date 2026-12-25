@@ -1,62 +1,34 @@
-name: Phase 1 Tests
+name: Go-only skill contract tests
 
 on:
   push:
     branches:
       - main
-      - work/phase1-optimization
+      - work/go-only-skill
   pull_request:
   workflow_dispatch:
-    inputs:
-      main_ref:
-        description: Main repository ref
-        required: false
-        default: main
-
-concurrency:
-  group: phase1-tests-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  contract:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - name: Checkout Skill repository
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Check out skill repository
+        uses: actions/checkout@v4
 
-      - name: Checkout compatible main repository
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          repository: hello-yunshu/Xray_bash_onekey
-          ref: ${{ inputs.main_ref || (github.ref_name == 'work/phase1-optimization' && github.ref_name) || 'main' }}
-          path: .phase1-main
-
-      - name: Validate shell sources
+      - name: Bash syntax check
         run: |
-          set -euo pipefail
-          bash -n assets/setup-reality.sh
-          bash -n assets/setup-tls.sh
-          bash -n tests/test_contract.sh
-          bash -n tests/test_contract_exec.sh
-          bash -n tests/test_full_flow_noninteractive.sh
-          bash -n tests/test_release_sha_selection.sh
-          shellcheck -S error \
-            assets/setup-reality.sh \
-            assets/setup-tls.sh \
-            tests/test_contract.sh \
-            tests/test_contract_exec.sh \
-            tests/test_full_flow_noninteractive.sh
+          for f in tests/*.sh; do bash -n "$f"; done
 
-      - name: Run Skill contract tests
-        env:
-          MAIN_REPO_ROOT: ${{ github.workspace }}/.phase1-main
+      - name: ShellCheck (errors only)
         run: |
-          set -euo pipefail
-          bash tests/test_contract.sh
-          bash tests/test_contract_exec.sh
-          bash tests/test_full_flow_noninteractive.sh
-          bash tests/test_release_sha_selection.sh
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck -S error tests/*.sh
+          else
+            echo "shellcheck not installed, skipping"
+          fi
+
+      - name: Contract test
+        run: bash tests/test_contract.sh

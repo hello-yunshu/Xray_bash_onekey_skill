@@ -1,385 +1,218 @@
-#!/bin/bash
-#
-# Xray_bash_onekey_skill — Contract Test
-#
-# Verifies that Skill templates and documentation match the actual install.sh
-# contract: paths, variable names, function signatures, transport_mode values,
-# and required arguments for UUIDv5_tranc / generate_random_port.
-#
-# The test reads the real install.sh from the sibling Xray_bash_onekey repo
-# (or a URL if not available locally) and checks the Skill's templates against
-# the actual source. It does NOT execute any installation.
-#
-# Usage: bash test_contract.sh
-# Exits 0 if all contract checks pass, 1 otherwise.
-#
+#!/usr/bin/env bash
+# Xray_bash_onekey_skill (Go-only branch) — Contract Test. No network, no Go.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+FIXTURE="${ROOT}/assets/capabilities.fixture.json"
+fail() { echo "FAIL: $*" >&2; exit 1; }
+pass() { echo "ok - $*"; }
 
-set -uo pipefail
-
-# Resolve repo paths
-SKILL_REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-MAIN_REPO_ROOT="${MAIN_REPO_ROOT:-${1:-${SKILL_REPO_ROOT}/../Xray_bash_onekey}}"
-INSTALL_SH="${MAIN_REPO_ROOT}/install.sh"
-
-PASS=0
-FAIL=0
-SKIP=0
-
-ok()   { PASS=$((PASS+1)); echo "  ✅ PASS: $1"; }
-bad()  { FAIL=$((FAIL+1)); echo "  ❌ FAIL: $1"; }
-skip() { SKIP=$((SKIP+1)); echo "  ⏭  SKIP: $1"; }
-
-assert_file_exists() {
-    local f="$1"
-    if [[ -f "$f" ]]; then ok "file exists: $f"; else bad "missing file: $f"; return 1; fi
-}
-
-assert_grep_in_file() {
-    local pattern="$1"
-    local file="$2"
-    local label="${3:-grep match}"
-    if grep -qE -- "$pattern" "$file" 2>/dev/null; then
-        ok "$label"
-    else
-        bad "$label (pattern: $pattern in $file)"
-    fi
-}
-
-assert_not_grep_in_file() {
-    local pattern="$1"
-    local file="$2"
-    local label="${3:-no grep match}"
-    if grep -qE -- "$pattern" "$file" 2>/dev/null; then
-        bad "$label (unexpected match: $pattern in $file)"
-    else
-        ok "$label"
-    fi
-}
-
-echo "============================================================"
-echo "  Xray Skill Contract Test (Task D, Section 8.4)"
-echo "============================================================"
-echo ""
-
-# ----------------------------------------------------------------
-# install.sh must exist locally (or fetch from GitHub)
-# ----------------------------------------------------------------
-echo "--- Section 1: install.sh availability ---"
-if [[ ! -f "${INSTALL_SH}" ]]; then
-    echo "  install.sh not found locally, fetching from GitHub..."
-    INSTALL_SH="/tmp/install.sh.contract.$$"
-    API_JSON=$(curl -fsSL "https://raw.githubusercontent.com/hello-yunshu/Xray_bash_onekey_api/main/xray_shell_versions.json") || {
-        echo "  ❌ Cannot fetch Xray API metadata from GitHub. Aborting."
-        exit 1
-    }
-    XRAY_VERSION=$(printf '%s' "${API_JSON}" | jq -r '.shell_online_version')
-    if ! curl -fsSL "https://github.com/hello-yunshu/Xray_bash_onekey/releases/download/v${XRAY_VERSION}/install.sh" -o "${INSTALL_SH}"; then
-        echo "  ❌ Cannot fetch install.sh from GitHub. Aborting."
-        exit 1
-    fi
-    FETCHED=1
-else
-    FETCHED=0
-fi
-assert_file_exists "${INSTALL_SH}"
-
-# ----------------------------------------------------------------
-# Paths contract
-# ----------------------------------------------------------------
-echo ""
-echo "--- Section 2: install_config.json path (conf/, not info/) ---"
-# install.sh must define xray_install_config_file as ${idleleo_conf_dir}/install_config.json
-assert_grep_in_file 'xray_install_config_file=.*conf.*install_config\.json' "${INSTALL_SH}" \
-    "install.sh defines install_config.json under conf/"
-assert_not_grep_in_file 'xray_install_config_file=.*info.*install_config\.json' "${INSTALL_SH}" \
-    "install.sh does NOT define install_config.json under info/"
-
-# Skill templates must reference /etc/idleleo/conf/install_config.json (NOT info/)
-for f in "${SKILL_REPO_ROOT}/assets/setup-reality.sh" "${SKILL_REPO_ROOT}/assets/setup-tls.sh"; do
-    assert_file_exists "$f"
-    assert_grep_in_file '/etc/idleleo/conf/install_config\.json' "$f" \
-        "$f references /etc/idleleo/conf/install_config.json"
-    assert_not_grep_in_file '/etc/idleleo/info/install_config\.json' "$f" \
-        "$f does NOT reference /etc/idleleo/info/install_config.json"
+for f in SKILL.md README.md references/install.md references/commands.md references/overlay-cookbook.md \
+  references/exit-codes.md references/checklist.md references/troubleshooting.md \
+  references/migration-from-bash.md assets/capabilities.fixture.json tests/update_capabilities_fixture.sh; do
+  [ -s "${ROOT}/${f}" ] || fail "missing or empty file: ${f}"
 done
+pass "required files present"
 
-# ----------------------------------------------------------------
-# Nginx binary path contract
-# ----------------------------------------------------------------
-echo ""
-echo "--- Section 3: Nginx binary path (/usr/local/nginx/sbin/nginx) ---"
-assert_grep_in_file '^nginx_dir=' "${INSTALL_SH}" "install.sh defines nginx_dir"
-assert_grep_in_file 'nginx_dir="\$\{local_bin\}/nginx"|nginx_dir="/usr/local/nginx"' "${INSTALL_SH}" \
-    "nginx_dir is /usr/local/nginx (via local_bin=/usr/local)"
+SKILL="${ROOT}/SKILL.md"
+require_skill() { grep -qF -- "$1" "${SKILL}" || fail "SKILL.md missing $2: $1"; }
+require_skill '--lang en' 'lang flag'
+require_skill '--json' 'machine-readable flag'
+require_skill 'capabilities --json' 'capabilities probe'
+require_skill 'older Go manager' 'runtime degradation path'
+require_skill 'xray config validate' 'validate command'
+require_skill 'xray config diff' 'diff command'
+require_skill 'xray config apply' 'apply command'
+require_skill '--from-overlay' 'from-overlay command'
+require_skill '--allow-non-loopback' 'non-loopback guard'
+require_skill '--dry-run' 'dry-run preview'
+require_skill '--accept' 'rebaseline accept flag'
+require_skill 'Never hand-edit' 'no hand-edit rule'
+require_skill 'explicit user approval' 'rebaseline approval rule'
+require_skill 'Fresh host' 'router: fresh host'
+require_skill 'Go-managed install' 'router: Go-managed'
+require_skill 'Bash-managed install' 'router: Bash-managed'
+require_skill 'references/install.md' 'install reference link'
+require_skill 'references/commands.md' 'commands reference link'
+require_skill 'references/overlay-cookbook.md' 'overlay cookbook link'
+require_skill 'references/exit-codes.md' 'exit codes link'
+require_skill 'references/checklist.md' 'checklist link'
+require_skill 'references/troubleshooting.md' 'troubleshooting link'
+require_skill 'references/migration-from-bash.md' 'migration reference link'
+pass "SKILL.md required assertions present"
 
-for f in "${SKILL_REPO_ROOT}/assets/setup-tls.sh" "${SKILL_REPO_ROOT}/references/checklist.md" "${SKILL_REPO_ROOT}/references/troubleshooting.md"; do
-    assert_file_exists "$f"
-    assert_grep_in_file '/usr/local/nginx/sbin/nginx' "$f" "$f references /usr/local/nginx/sbin/nginx"
-    # Check only executable lines (skip comments containing "NOT /etc/idleleo/nginx/...")
-    # A real bad reference would be a command/path like `/etc/idleleo/nginx/sbin/nginx -t`
-    # or `$(/etc/idleleo/nginx/sbin/nginx` — NOT a comment saying "NOT /etc/idleleo/nginx/...".
-    bad_match=$(grep -nE '/etc/idleleo/nginx/sbin/nginx' "$f" 2>/dev/null | grep -vE '^[0-9]+:\s*#|NOT /etc/idleleo/nginx' || true)
-    if [[ -z "$bad_match" ]]; then
-        ok "$f does NOT reference /etc/idleleo/nginx/sbin/nginx (executable lines)"
-    else
-        bad "$f does NOT reference /etc/idleleo/nginx/sbin/nginx (found: $bad_match)"
-    fi
-done
+while IFS= read -r pattern; do
+  [ -n "${pattern}" ] || continue
+  if grep -rqF -- "${pattern}" "${ROOT}/SKILL.md" "${ROOT}/references" "${ROOT}/README.md"; then
+    fail "forbidden pattern found in docs: ${pattern}"
+  fi
+done <<'PATTERNS'
+cat /etc/idleleo/conf/xray/config.json
+echo $UUID
+echo "$UUID"
+systemctl edit xray
+curl | bash
+curl | sh
+PATTERNS
+pass "no forbidden patterns in docs"
 
-# ----------------------------------------------------------------
-# UUIDv5_tranc requires an argument
-# ----------------------------------------------------------------
-echo ""
-echo "--- Section 4: UUIDv5_tranc signature ---"
-# install.sh: UUIDv5_tranc() body contains `[[ $# = 0 ]] && return` on the line after the function definition.
-# Allow newline between function name and the empty-arg guard.
-if awk '/^UUIDv5_tranc\(\)/{found=1} found && /\[\[ \$# = 0 \]\] && return/{print "found"; exit}' "${INSTALL_SH}" | grep -q found; then
-    ok "UUIDv5_tranc requires an argument (returns on empty)"
-else
-    bad "UUIDv5_tranc requires an argument (returns on empty)"
-fi
+python3 - "${ROOT}" "${FIXTURE}" <<'PY'
+import json, re, shlex, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+fixture = json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))
+errors = []
+def check(cond, msg):
+    if not cond:
+        errors.append("fixture invariant: " + msg)
 
-# Skill templates must NOT call UUIDv5_tranc with no argument
-for f in "${SKILL_REPO_ROOT}/assets/setup-reality.sh" "${SKILL_REPO_ROOT}/assets/setup-tls.sh"; do
-    assert_not_grep_in_file 'UUIDv5_tranc\)' "$f" \
-        "$f does NOT call UUIDv5_tranc with no argument"
-    assert_grep_in_file 'UUIDv5_tranc "[^"]+"' "$f" \
-        "$f passes an argument to UUIDv5_tranc"
-done
+check(fixture.get('schemaVersion') == 1, "schemaVersion must be 1")
+check(fixture.get('binary') == 'idleleo', "binary must be idleleo")
+cmds = fixture.get('commands') or []
+check(len(cmds) == 160, f"command count must be 160 (152 existing + 6 overlay + help/version), got {len(cmds)}")
+by_path = {c.get('path'): c for c in cmds}
+for path in ('capabilities', 'xray config validate', 'xray config diff', 'xray config apply',
+             'xray config overlay show', 'xray config rebaseline', 'help', 'version'):
+    check(path in by_path, f"missing command path {path!r}")
+for path, mutating in (('capabilities', False), ('xray config validate', False), ('xray config diff', False),
+                       ('xray config overlay show', False), ('xray config apply', True),
+                       ('xray config rebaseline', True), ('xray config edit', True)):
+    entry = by_path.get(path, {})
+    check(entry.get('mutating') is mutating, f"{path!r} mutating must be {mutating}")
+    check(isinstance(entry.get('flags'), list), f"{path!r} flags must be a list")
+apply_flags = by_path.get('xray config apply', {}).get('flags', [])
+check('--dry-run' in apply_flags, "xray config apply must advertise --dry-run")
+check('--from-overlay' in apply_flags, "xray config apply must advertise --from-overlay")
+check('--yes' not in apply_flags, "xray config apply has no --yes flag in the Go contract")
+check('--accept' in by_path.get('xray config rebaseline', {}).get('flags', []), "rebaseline must advertise --accept")
 
-# ----------------------------------------------------------------
-# generate_random_port requires min/max
-# ----------------------------------------------------------------
-echo ""
-echo "--- Section 5: generate_random_port signature ---"
-assert_grep_in_file 'generate_random_port\(\)[^}]*local min="\$1"|local max="\$2"' "${INSTALL_SH}" \
-    "generate_random_port requires min and max arguments"
+config = fixture.get('config') or {}
+check(config.get('runtimeConfig') == '/etc/idleleo/conf/xray/config.json', "runtimeConfig path")
+check(config.get('overlayFile') == '/etc/idleleo/conf/xray/overlay.json', "overlayFile path")
+check(config.get('manifestFile') == '/etc/idleleo/conf/xray/manifest.json', "manifestFile path")
+check(config.get('metadataFile') == '/etc/idleleo/v1/metadata.json', "metadataFile path")
+check(config.get('ownership') == 'managed', "default ownership")
+check(config.get('reservedInboundTags') == ['VLESS-Reality-in', 'VLESS-ws-in', 'VLESS-gRPC-in', 'VLESS-xhttp-in', 'api'],
+      f"reservedInboundTags must match generator tags (F9), got {config.get('reservedInboundTags')}")
+check(config.get('reservedOutboundTags') == ['direct', 'blocked'], "reservedOutboundTags")
+check(config.get('reservedPorts') == [9403, 9404, 9443, 9444], "reservedPorts")
+check(config.get('allowedKeys') == ['dns', 'routing', 'outbounds', 'inbounds', 'log', 'policy',
+                                    'observatory', 'burstObservatory', 'fakedns', 'reverse',
+                                    'metrics', 'browserForwarder'], "allowedKeys")
+check(config.get('forbiddenKeys') == ['api', 'stats', 'transport'], "forbiddenKeys")
+check(config.get('overlaySchemaVersion') == 1, "overlaySchemaVersion")
+ec = fixture.get('exitCodes') or {}
+for name, code in (('ok', 0), ('usage', 2), ('notFound', 3), ('corrupt', 4), ('permission', 6),
+                   ('locked', 7), ('conflict', 7), ('validation', 8), ('service', 9), ('rollback', 10)):
+    check(ec.get(name) == code, f"exitCodes[{name}] must be {code}")
+global_flags = set()
+for g in fixture.get('globalFlags') or []:
+    if isinstance(g, str):
+        global_flags.add(g.lstrip('-').split()[0])
+    elif isinstance(g, dict) and isinstance(g.get('name'), str):
+        global_flags.add(g['name'].lstrip('-'))
+check({'root', 'lang', 'json', 'help', 'version'} <= global_flags, "globalFlags incomplete")
 
-# Skill templates must NOT call generate_random_port with no argument
-f="${SKILL_REPO_ROOT}/assets/setup-tls.sh"
-assert_not_grep_in_file 'generate_random_port\)' "$f" \
-    "$f does NOT call generate_random_port with no argument"
-assert_grep_in_file 'generate_random_port [0-9]+ [0-9]+' "$f" \
-    "$f passes min/max to generate_random_port"
+def check_command(candidate, where):
+    try:
+        tokens = shlex.split(candidate, comments=False, posix=True)
+    except ValueError as exc:
+        errors.append(f"cannot tokenize `{candidate}`: {exc}")
+        return
+    if not tokens or tokens[0] != 'idleleo':
+        return
+    i = 1
+    while i < len(tokens) and tokens[i].startswith('-'):
+        t = tokens[i]
+        name = t.lstrip('-').split('=', 1)[0]
+        if name in ('lang', 'root') and '=' not in t:
+            i += 2
+            continue
+        if name in ('json', 'help'):
+            i += 1
+            continue
+        errors.append(f"{where}: global flag `{t}` used before command in `{candidate}`")
+        return
+    best, words, j = None, [], i
+    while j < len(tokens) and not tokens[j].startswith('-'):
+        words.append(tokens[j])
+        p = ' '.join(words)
+        if p in by_path:
+            best = p
+        j += 1
+    if best is None:
+        if words:
+            errors.append(f"{where}: unknown idleleo command in `{candidate}`")
+        return
+    k = i + len(best.split(' '))
+    allowed = {f.lstrip('-').split()[0] for f in by_path[best]['flags']} | global_flags | {'json', 'help'}
+    while k < len(tokens):
+        t = tokens[k]
+        if t.startswith('--'):
+            name = t.lstrip('-').split('=', 1)[0]
+            if name not in allowed:
+                errors.append(f"{where}: flag `--{name}` not valid for `{best}` in `{candidate}`")
+        elif t.startswith('-') and t != '-' and not re.match(r'^-\d', t):
+            errors.append(f"{where}: single-dash flag `{t}` in `{candidate}` (use --name)")
+        k += 1
 
-# ----------------------------------------------------------------
-# transport_mode valid values
-# ----------------------------------------------------------------
-echo ""
-echo "--- Section 6: transport_mode values ---"
-# install.sh should NOT have transport_mode="all" anywhere
-assert_not_grep_in_file 'transport_mode="all"' "${INSTALL_SH}" \
-    "install.sh does NOT use transport_mode=\"all\""
+docs = [root / 'SKILL.md', root / 'README.md'] + sorted((root / 'references').glob('*.md'))
+checked = 0
+for doc in docs:
+    text = doc.read_text(encoding='utf-8')
+    rel = doc.relative_to(root)
+    in_fence = False
+    for lineno, line in enumerate(text.splitlines(), 1):
+        s = line.strip()
+        if s.startswith('```'):
+            in_fence = not in_fence
+            continue
+        segs = [s] if in_fence else re.findall(r'`([^`\n]+)`', line)
+        for seg in segs:
+            if not seg.startswith('idleleo '):
+                continue
+            for part in re.split(r'\s*(?:&&|\|\||\||;)\s*', seg):
+                part = part.strip()
+                if part.startswith('idleleo '):
+                    checked += 1
+                    check_command(part, f"{rel}:{lineno}")
 
-# install.sh should support the documented values
-for val in onlyws onlygRPC onlyxhttp wsxhttp wsgRPCxhttp; do
-    assert_grep_in_file "transport_mode=\"${val}\"" "${INSTALL_SH}" \
-        "install.sh supports transport_mode=\"${val}\""
-done
+allowed_keys = set(config.get('allowedKeys') or [])
+cookbook = (root / 'references/overlay-cookbook.md').read_text(encoding='utf-8')
+blocks = re.findall(r'```json\n(.*?)```', cookbook, re.S)
+if len(blocks) < 6:
+    errors.append(f"overlay-cookbook.md must contain at least 6 JSON templates, found {len(blocks)}")
+for idx, block in enumerate(blocks, 1):
+    try:
+        obj = json.loads(block)
+    except json.JSONDecodeError as exc:
+        errors.append(f"overlay-cookbook.md json block #{idx} invalid: {exc}")
+        continue
+    if not isinstance(obj, dict) or not obj:
+        errors.append(f"overlay-cookbook.md json block #{idx} must be a non-empty overlay object")
+        continue
+    bad = sorted(set(obj) - allowed_keys)
+    if bad:
+        errors.append(f"overlay-cookbook.md json block #{idx} uses non-overlay keys: {bad}")
+    for key in config.get('forbiddenKeys') or []:
+        if key in obj:
+            errors.append(f"overlay-cookbook.md json block #{idx} uses forbidden key {key!r}")
 
-# Skill docs must NOT claim "all" is a valid value
-for f in "${SKILL_REPO_ROOT}/references/modes.md" "${SKILL_REPO_ROOT}/SKILL.md" \
-         "${SKILL_REPO_ROOT}/assets/setup-tls.sh"; do
-    assert_not_grep_in_file 'transport_mode="all"|TRANSPORT_MODE="all"|transport_mode.*`all`' "$f" \
-        "$f does NOT claim \"all\" is a valid transport_mode"
-done
+all_text = "\n".join(d.read_text(encoding='utf-8') for d in docs)
+for cmd in ('capabilities', 'xray config validate', 'xray config diff', 'xray config apply',
+            'xray config overlay show', 'xray config rebaseline'):
+    if cmd not in all_text:
+        errors.append(f"command not documented anywhere: {cmd}")
+skill_text = (root / 'SKILL.md').read_text(encoding='utf-8')
+if 'capabilities --json' not in skill_text:
+    errors.append("SKILL.md must probe capabilities --json before overlay flows")
+if 'older Go manager' not in skill_text:
+    errors.append("SKILL.md must describe the fallback when capabilities is unavailable (older Go manager)")
 
-# ----------------------------------------------------------------
-# Variable name contract (inbound ports / paths / Reality keys)
-# ----------------------------------------------------------------
-echo ""
-echo "--- Section 7: Variable name contract ---"
-# install.sh should use xport/gport/xhttpport (NOT ws_port/grpc_port/xhttp_port)
-assert_grep_in_file '\bxport=' "${INSTALL_SH}" "install.sh uses xport (ws inbound port)"
-assert_grep_in_file '\bgport=' "${INSTALL_SH}" "install.sh uses gport (gRPC inbound port)"
-assert_grep_in_file '\bxhttpport=' "${INSTALL_SH}" "install.sh uses xhttpport (xHTTP inbound port)"
-
-# install.sh should use path/serviceName/xhttppath (NOT ws_path/grpc_path/xhttp_path)
-assert_grep_in_file '\bserviceName=' "${INSTALL_SH}" "install.sh uses serviceName (gRPC path)"
-assert_grep_in_file '\bxhttppath=' "${INSTALL_SH}" "install.sh uses xhttppath (xHTTP path)"
-
-# install.sh should use privateKey/password (Reality keys), NOT private_key/public_key
-assert_grep_in_file '\bprivateKey=' "${INSTALL_SH}" "install.sh uses privateKey (camelCase)"
-assert_grep_in_file '\bpassword=.*parse_reality_public_key|password=\$\(parse_reality_public_key' "${INSTALL_SH}" \
-    "install.sh uses password (holds public key)"
-# install.sh may have a local `private_key` alias in compat helpers (e.g. ensure_reality_public_key),
-# but the canonical config variable written to JSON is privateKey. We only verify that privateKey
-# is present (above). The Skill templates must NOT use private_key/public_key at all (checked below).
-
-# Skill templates must use the correct variable names
-f="${SKILL_REPO_ROOT}/assets/setup-tls.sh"
-assert_grep_in_file '\bxport=' "$f" "$f uses xport"
-assert_grep_in_file '\bgport=' "$f" "$f uses gport"
-assert_grep_in_file '\bxhttpport=' "$f" "$f uses xhttpport"
-assert_grep_in_file '\bpath=' "$f" "$f uses path (ws path)"
-assert_grep_in_file '\bserviceName=' "$f" "$f uses serviceName (gRPC path)"
-assert_grep_in_file '\bxhttppath=' "$f" "$f uses xhttppath"
-assert_not_grep_in_file '\bws_port=' "$f" "$f does NOT use ws_port"
-assert_not_grep_in_file '\bgrpc_port=' "$f" "$f does NOT use grpc_port"
-assert_not_grep_in_file '\bxhttp_port=' "$f" "$f does NOT use xhttp_port"
-assert_not_grep_in_file '\bws_path=' "$f" "$f does NOT use ws_path"
-assert_not_grep_in_file '\bgrpc_path=' "$f" "$f does NOT use grpc_path"
-assert_not_grep_in_file '\bxhttp_path=' "$f" "$f does NOT use xhttp_path"
-
-f="${SKILL_REPO_ROOT}/assets/setup-reality.sh"
-assert_grep_in_file '\bprivateKey=' "$f" "$f uses privateKey (camelCase)"
-assert_grep_in_file '\bpassword=' "$f" "$f uses password (holds public key)"
-assert_grep_in_file 'parse_reality_public_key' "$f" "$f uses parse_reality_public_key helper"
-assert_not_grep_in_file '\bprivate_key=' "$f" "$f does NOT use private_key"
-assert_not_grep_in_file '\bpublic_key=' "$f" "$f does NOT use public_key"
-
-# ----------------------------------------------------------------
-# _TEST_MODE mechanism
-# ----------------------------------------------------------------
-echo ""
-echo "--- Section 8: _TEST_MODE mechanism ---"
-assert_grep_in_file '_TEST_MODE' "${INSTALL_SH}" "install.sh has _TEST_MODE mechanism"
-assert_grep_in_file '\[\[ "\$\{_TEST_MODE:-0\}" == "1" \]\] && return 0' "${INSTALL_SH}" \
-    "_TEST_MODE=1 returns early (skips main menu)"
-
-# ----------------------------------------------------------------
-# ip_check variable contract
-# ----------------------------------------------------------------
-echo ""
-echo "--- Section 9: ip_check variable contract ---"
-# install.sh ip_check sets local_ip and ip_version (NOT IP)
-assert_grep_in_file 'local_ip=' "${INSTALL_SH}" "install.sh uses local_ip"
-assert_grep_in_file 'ip_version=' "${INSTALL_SH}" "install.sh uses ip_version"
-
-# Skill templates must NOT set IP= in ip_check override (should set local_ip/ip_version)
-for f in "${SKILL_REPO_ROOT}/assets/setup-reality.sh" "${SKILL_REPO_ROOT}/assets/setup-tls.sh"; do
-    assert_grep_in_file 'local_ip=' "$f" "$f sets local_ip in ip_check"
-    assert_grep_in_file 'ip_version=' "$f" "$f sets ip_version in ip_check"
-done
-
-# ----------------------------------------------------------------
-# Shell syntax check on templates
-# ----------------------------------------------------------------
-echo ""
-echo "--- Section 10: Shell syntax check ---"
-for f in "${SKILL_REPO_ROOT}/assets/setup-reality.sh" "${SKILL_REPO_ROOT}/assets/setup-tls.sh"; do
-    if bash -n "$f" 2>/dev/null; then
-        ok "bash -n $(basename "$f")"
-    else
-        bad "bash -n $(basename "$f") (syntax error)"
-    fi
-done
-
-# ----------------------------------------------------------------
-# parse_reality_public_key helper exists
-# ----------------------------------------------------------------
-echo ""
-echo "--- Section 11: parse_reality_public_key helper ---"
-assert_grep_in_file 'parse_reality_public_key\(\)' "${INSTALL_SH}" \
-    "install.sh defines parse_reality_public_key helper"
-
-# ----------------------------------------------------------------
-# JSON field contract and parseability
-# Verify that JSON field names used by update_json_config in install.sh
-# are consistent with Skill template documentation, and that a mock
-# install_config.json with those fields parses with jq.
-# ----------------------------------------------------------------
-echo ""
-echo "--- Section 12: JSON field contract and parseability ---"
-
-# 12a. install.sh uses these JSON field names in update_json_config calls
-#      Fields can be passed via --arg (string) or --argjson (number/null).
-_JSON_FIELDS=("port" "ws_port" "grpc_port" "xhttp_port" "path" "serviceName"
-              "privateKey" "publicKey" "serverNames" "target"
-              "uuid" "shell_version" "xray_version")
-for _field in "${_JSON_FIELDS[@]}"; do
-    if grep -qE -- "--arg(json)?[[:space:]]+${_field}[[:space:]]" "${INSTALL_SH}" 2>/dev/null; then
-        ok "install.sh update_json_config uses field: ${_field}"
-    else
-        bad "install.sh update_json_config missing field: ${_field} (grep --arg(json) ${_field} in ${INSTALL_SH})"
-    fi
-done
-
-# 12b. Skill templates reference the same JSON field names in their documentation
-#      (modes.md and setup-*.sh must mention at least port/ws_port/grpc_port/xhttp_port)
-for _field in "port" "ws_port" "grpc_port" "xhttp_port"; do
-    _found=0
-    for _f in "${SKILL_REPO_ROOT}/references/modes.md" \
-              "${SKILL_REPO_ROOT}/assets/setup-reality.sh" \
-              "${SKILL_REPO_ROOT}/assets/setup-tls.sh"; do
-        if grep -qE -- "\\b${_field}\\b" "$_f" 2>/dev/null; then
-            _found=1
-            break
-        fi
-    done
-    if [[ ${_found} -eq 1 ]]; then
-        ok "Skill references JSON field: ${_field}"
-    else
-        bad "Skill does not reference JSON field: ${_field}"
-    fi
-done
-
-# 12c. Construct a mock install_config.json with the contract fields and verify jq parses it
-_MOCK_JSON=$(mktemp)
-cat > "${_MOCK_JSON}" <<'EOF'
-{
-  "shell_version": "3.0.0",
-  "xray_version": "25.12.8",
-  "host": "example.com",
-  "domain": "example.com",
-  "port": 443,
-  "ws_port": 10001,
-  "grpc_port": 10002,
-  "xhttp_port": 10003,
-  "path": "/ws",
-  "serviceName": "grpc-service",
-  "xhttppath": "/xhttp",
-  "uuid": "test-uuid-string",
-  "privateKey": "test-private-key",
-  "publicKey": "test-public-key",
-  "password": "test-password",
-  "shortIds": "abcdef12",
-  "serverNames": "www.example.com",
-  "target": "www.example.com"
-}
-EOF
-if command -v jq >/dev/null 2>&1; then
-    if jq empty "${_MOCK_JSON}" >/dev/null 2>&1; then
-        ok "Mock install_config.json is valid JSON (jq empty)"
-    else
-        bad "Mock install_config.json failed jq empty validation"
-    fi
-    # 12d. Verify key fields are non-empty and non-null
-    _null_count=$(jq '[paths(scalars) as $p | select(getpath($p) == null or getpath($p) == "")] | length' "${_MOCK_JSON}" 2>/dev/null || echo 1)
-    if [[ "${_null_count}" == "0" ]]; then
-        ok "Mock install_config.json has no null/empty values"
-    else
-        bad "Mock install_config.json has ${_null_count} null/empty values"
-    fi
-    # 12e. Verify specific field types (port must be number)
-    _port_type=$(jq -r '.port | type' "${_MOCK_JSON}" 2>/dev/null || echo "")
-    if [[ "${_port_type}" == "number" ]]; then
-        ok "Mock install_config.json port field is number type"
-    else
-        bad "Mock install_config.json port field should be number, got ${_port_type}"
-    fi
-else
-    skip "jq not available — skipping JSON parse validation"
-fi
-rm -f "${_MOCK_JSON}"
-
-# ----------------------------------------------------------------
-# Cleanup
-# ----------------------------------------------------------------
-if [[ "${FETCHED:-0}" == "1" ]]; then
-    rm -f "${INSTALL_SH}"
-fi
-
-echo ""
-echo "============================================================"
-echo "  Contract Test Summary"
-echo "============================================================"
-echo "  PASS: ${PASS}"
-echo "  FAIL: ${FAIL}"
-echo "  SKIP: ${SKIP}"
-echo "============================================================"
-
-if [[ ${FAIL} -gt 0 ]]; then
-    exit 1
-fi
-exit 0
+if errors:
+    print("\n".join(errors), file=sys.stderr)
+    sys.exit(1)
+print("ok - fixture invariants: 160 commands, reserved names and paths match the Go contract")
+print(f"ok - command vocabulary checked across {checked} invocations")
+print(f"ok - {len(blocks)} overlay JSON templates valid and key-restricted")
+PY
+pass "Go contract tests"

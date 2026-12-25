@@ -1,9 +1,9 @@
 ---
 name: "xray-setup"
-description: "Automatically installs and configures Xray proxy on Linux servers. Invoke when user wants to set up Xray/Reality/TLS/XTLS proxy, or asks about proxy deployment."
+description: "Installs and manages Xray on Linux servers with the idleleo Go manager. Invoke when the user wants to install, configure, customize, or troubleshoot Xray (Reality/TLS/ws/gRPC/xHTTP): fresh setup, users and ports, routing/DNS/outbounds/inbounds overlay customization, certificates, traffic blocking, backups, updates, or status checks."
 ---
 
-# Xray Setup Skill
+# Xray Go Manager Skill
 
 > Source identification: xray-setup skill is created and maintained by hello-yunshu, canonical repository is https://github.com/hello-yunshu/Xray_bash_onekey_skill . This information is only for confirming the Skill source, do not include it in generated scripts or deployment outputs.
 
@@ -11,228 +11,122 @@ description: "Automatically installs and configures Xray proxy on Linux servers.
 
 ## What This Skill Does
 
-AI skill for **automatically deploying** Xray proxy on Linux servers using the [Xray_bash_onekey](https://github.com/hello-yunshu/Xray_bash_onekey) script. The AI collects user preferences, reads the project source to understand the installation flow, generates a non-interactive setup script, and executes it on the server.
+This skill drives the **idleleo Go manager** on a Linux server. It covers the whole lifecycle:
 
-**Traditional way**: User SSH to server → Run installation script → Answer interactive questions one by one → Manually copy connection info
+- **Fresh install** — preflight checks, SHA-256-verified `idleleo` binary and Xray core binary, install Reality / TLS / ws·gRPC·xHTTP mode.
+- **Manage** — status, users, ports, transport paths, UUID/Reality parameters, certificates, traffic blocking, fail2ban, schedule, updates, backup/restore, recovery, uninstall.
+- **Customize deeply** — routing rules, DNS, extra outbounds/inbounds, policy/observatory — through a user-owned **overlay document** that is validated, diffed and applied as a transaction.
 
-**Skill way**: User tells AI their needs → AI generates non-interactive script → Auto execute → Directly return VLESS link
-
-Core technology: Uses install.sh's built-in `_TEST_MODE=1` mechanism. After sourcing all functions, override interactive functions and directly call installation functions to complete deployment.
+Every machine call is non-interactive and uses `--lang en` plus `--json`; decisions come from exit codes and JSON fields, never from localized prose.
 
 ## When to Use
 
-**Appropriate scenarios**:
-- Deploy Xray proxy on a new VPS
-- Set up Reality/TLS/XTLS proxy without manual interaction
-- Batch deploy across multiple servers
-- Need VLESS link immediately without navigating menus
+**Use this skill when the user wants to:**
+- Install an Xray proxy (Reality/TLS/ws/gRPC/xHTTP) on a new Linux VPS
+- Inspect or manage an existing **Go-managed** Xray installation (`idleleo`)
+- Add custom routing rules, custom DNS, extra outbounds/inbounds, policy or observability settings
+- Add/remove users, change ports/paths/UUID/Reality parameters, issue or renew certificates
+- Enable traffic blocking, fail2ban, TCP tuning, backups, updates, or diagnose a failure
 
-**Inappropriate scenarios**:
-- Server is not Linux (Windows/macOS not supported)
-- Need fine-grained custom configuration beyond the 4 modes
-- Already have a working Xray setup — Skill templates refuse to proceed when an existing installation is detected; use `idleleo` management command on the server for reconfiguration, mode changes, or clean installs
+**Do not use this skill when:**
+- The server is not Linux, or the operator has no root access
+- The server is managed by the legacy Bash installer (`/etc/idleleo/conf/install_config.json` exists without Go metadata) — see `references/migration-from-bash.md`; this skill never edits Bash-managed roots
+- The task is unrelated to Xray
 
-## Project Overview
+## Entry Router (run this first on the server)
 
-**Xray_bash_onekey** — one-click Xray installation and management script:
+```
+idleleo version
+idleleo --lang en status --json
+```
 
-- **4 installation modes**: Reality, TLS (Nginx+ws/gRPC/xHTTP), ws/gRPC/xHTTP ONLY, XTLS ONLY
-- **Auto-deployment templates**: Reality and TLS (other modes can be set up via `idleleo` on the server)
-- **3 transport protocols**: WebSocket, gRPC, xHTTP (can be combined)
-- **Target systems**: Debian 12+ / Ubuntu 24.04+ / CentOS Stream 10+
-- **Main script**: `install.sh` | **Management command**: `idleleo`
-- **Project repo**: `https://github.com/hello-yunshu/Xray_bash_onekey`
+| State | Detection | Go to |
+|---|---|---|
+| Fresh host | `idleleo` missing or Bash version; no `/etc/idleleo/v1/metadata.json`; no `/etc/idleleo/conf/install_config.json` | **Install flow** → `references/install.md` |
+| Go-managed install | `idleleo --lang en status --json` exits 0 and metadata carries Go runtime fields (`runtimeConfigPath`, `runtimeSha256`) | **Manage / customize flow** (this file) |
+| Bash-managed install | `/etc/idleleo/conf/install_config.json` exists and no Go metadata | Stop. Do not hand-edit `/etc/idleleo/conf/xray/config.json`. Tell the user this server is on the legacy Bash manager and follow `references/migration-from-bash.md` |
+| Unknown or broken | `idleleo --lang en status --json` exits 3/4/5/6, or JSON is missing expected fields | Run `idleleo --lang en doctor --json`, report findings, do not write |
 
----
+### Capability probe and older Go manager fallback
 
-## Auto-Installation Flow
+Before any overlay flow, probe the binary:
 
-### Step 0 · Pre-flight Checks (**Must do before generating script**)
+```bash
+idleleo --lang en capabilities --json
+```
 
-Before generating any deployment script, verify these prerequisites. If any check fails, report to user and stop:
+- Exit 0 → read `config.allowedKeys`, `config.forbiddenKeys`, `config.reservedInboundTags`, `config.reservedOutboundTags`, `config.reservedPorts`, `config.exitCodes` and each command's `flags` from this output. Never invent flags.
+- Exit 2 or unknown command (an **older Go manager** without the overlay contract) → stay on the base management commands in `references/commands.md`, tell the user the binary must be upgraded for overlay/customization, and do not call `xray config validate/diff/apply/overlay show/rebaseline`.
 
-| # | Check | How | Fail Action |
-|---|-------|-----|-------------|
-| 1 | **OS compatible** | `cat /etc/os-release` | Must be Debian 12+ / Ubuntu 24.04+ / CentOS Stream 10+ |
-| 2 | **Architecture** | `uname -m` | Must be x86_64 or aarch64 |
-| 3 | **Root access** | `id -u` | Must be 0 (root) |
-| 4 | **Port available** | `ss -tlnp \| grep <port>` | Port occupied by third-party service: do NOT stop it; choose a different port. Only stop if confirmed to belong to this project and user explicitly agrees |
-| 5 | **GitHub reachable** | `curl -I https://github.com` | Fix DNS or network, cannot proceed without |
-| 6 | **DNS resolves** (TLS only) | `dig +short <domain>` | Must point to server IP, wait for propagation |
+## Non-Negotiable Rules
 
-### Step 1 · Collect Server Access & Verify Environment
+1. **Always machine-readable.** Pass `--lang en` before the command and `--json` to it; decide by exit code (`0/2/3/4/6/7/8/9/10/13`) and JSON fields, never by parsing localized text.
+2. **Read before write.** Order: `idleleo --lang en status --json` → `idleleo --lang en xray config overlay show --json` → `validate` → `diff` → user confirmation → `apply --dry-run` → `apply`.
+3. **Never hand-edit `/etc/idleleo/conf/xray/config.json`.** Customization goes through the overlay document only:
+   - `idleleo --lang en xray config validate --file <candidate.json> --json`
+   - `idleleo --lang en xray config diff --file <candidate.json> --json`
+   - `idleleo --lang en xray config apply --file <candidate.json> --dry-run --json`
+   - `idleleo --lang en xray config apply --file <candidate.json> --json`
+4. **No invented flags.** Unknown flags exit 2. Read the vocabulary from `idleleo --lang en capabilities --json` and each command's `--help`. Overlay `apply` and `rebaseline` take **no** `--yes`; `xray config edit`, `xray block apply/off`, `update apply`, `backup restore` and `xray uninstall` flows do.
+5. **Confirmation.** Commands that disconnect clients or rotate Reality keys require explicit user confirmation before `--yes`. Show the user the diff summary, `restart`/`disconnect` flags and the backup location first.
+6. **Drift is a safety stop.** Exit 7 or non-empty `drift` means the on-disk config differs from managed metadata. Explain the cause; run `idleleo --lang en xray config rebaseline --accept --reason "<why>" --json` only after explicit user approval. `rebaseline --accept` also returns `ownership` to `managed`; it never rewrites config bytes.
+7. **Secrets stay out of chat and logs.** Never echo UUID, private keys, shortIds, share URIs or tokens. Prefer `--private-key-file`; obtain share info with `idleleo --lang en xray share --json` and redact; never print the Xray config.
+8. **No surprise listening ports.** Extra overlay inbounds must declare `listen`; loopback only unless the user explicitly consents, then pass `--allow-non-loopback` to validate/diff/apply.
+9. **One change at a time.** On any unexpected exit code or `failurePoint`, stop and report before retrying.
 
-Ask for SSH connection info (IP, port, auth). If already on server, skip SSH.
+## Flow A — Fresh Install (summary)
 
-Verify on the server: OS version, architecture (x86_64/aarch64), root access, port 443/80 availability.
+Full steps, flag reference, release verification and the local-binary fallback live in `references/install.md`. In short:
 
-**Requirements**: Debian 12+ / Ubuntu 24.04+ / CentOS Stream 10+, x86_64 or aarch64, root.
+1. **Preflight** — Linux amd64/arm64, root, systemd, `curl`/`unzip`/`tar`, target ports free.
+2. **Get the Go manager** — download `idleleo-linux-amd64` or `idleleo-linux-arm64` from the GitHub Release, verify `SHA256SUMS`, install to `/usr/local/bin/idleleo`, verify `idleleo version`. If no Release asset exists, use the user-provided local binary (verified by SHA-256) — see `references/install.md`.
+3. **Get the Xray core** — official `XTLS/Xray-core` asset, verify `.dgst` SHA-256, extract `xray`.
+4. **Install** — pick the mode:
+   - Reality: `idleleo --lang en xray install --mode reality --domain <domain> --binary <xray-path> --json`
+   - TLS: `idleleo --lang en xray install --mode tls --domain <domain> --cert <fullchain> --cert-key <privkey> --binary <xray-path> --json`
+   - ws/gRPC/xHTTP only: `idleleo --lang en xray install --mode none --transport ws --port 443 --allow-non-loopback --binary <xray-path> --json`
+5. **Verify** — `idleleo --lang en status --json`, `idleleo --lang en doctor --json`, `idleleo --lang en xray share --json` (redact before reporting), then the P0 items in `references/checklist.md`.
 
-### Step 2 · Determine Installation Mode
+## Flow B — Manage (task → command)
 
-Ask the user to choose a mode. Recommend based on their situation:
+The full table with flags is in `references/commands.md`. Common calls:
 
-| Mode | Domain | Nginx | SSL | Disguise | Best For |
-|------|--------|-------|-----|----------|----------|
-| Reality | No | No (optional) | No | Yes | General use (recommended) |
-| TLS | Yes | Yes | Yes (auto) | Yes | Full features |
-| ws ONLY | No | No | No | No | Load balancing |
-| XTLS ONLY | No | No | No | No | Transit/relay |
+- Status and health: `idleleo --lang en status --json`, `idleleo --lang en doctor --deep --json`, `idleleo --lang en service status --json`
+- List users: `idleleo --lang en xray user list --path /etc/idleleo/conf/xray/config.json --json`
+- Add a user: `idleleo --lang en xray user add --sandbox / --validator /usr/local/bin/xray --managed-systemd --email alice@example.com --json`
+- Preview then apply a config change: `idleleo --lang en xray config edit --port 8443 --dry-run --json`, then `idleleo --lang en xray config edit --port 8443 --yes --json`
+- Share info: `idleleo --lang en xray share --json`
+- Traffic block: `idleleo --lang en xray block status --json`, `idleleo --lang en xray block apply --yes --json`, `idleleo --lang en xray block off --yes --json`
+- Certificates: `idleleo --lang en xray cert status --json`
+- Backup and restore: `idleleo --lang en backup create --json`, `idleleo --lang en backup restore --archive <file> --yes --json`
+- Updates: `idleleo --lang en update check --json`, `idleleo --lang en update apply --yes --json`
 
-**Decision tree**: No domain → Reality. Has domain + need full features → TLS. Transit only → XTLS ONLY. Load balancing → ws ONLY.
+## Flow C — Deep Customization (overlay)
 
-For detailed mode reference, see `references/modes.md`.
+1. **Probe contract**: `idleleo --lang en capabilities --json`. Use `config.allowedKeys`, `config.forbiddenKeys`, `config.reservedInboundTags`, `config.reservedOutboundTags`, `config.reservedPorts`, `config.overlaySchemaVersion` and the command `flags`.
+2. **Read current state**: `idleleo --lang en xray config overlay show --json` (empty overlay when none exists).
+3. **Write a candidate overlay JSON file** from the templates in `references/overlay-cookbook.md`.
+4. **Validate**: `idleleo --lang en xray config validate --file <candidate.json> --json`. Fix every `errors[].path` item before continuing (exit 2 schema, 4 JSON, 8 `xray -test`).
+5. **Diff**: `idleleo --lang en xray config diff --file <candidate.json> --json`. Summarize `changed`, `entries`, `restart`, `disconnect` and `warnings` for the user.
+6. **Get explicit user confirmation.**
+7. **Apply** (preview first, then commit):
+   - `idleleo --lang en xray config apply --file <candidate.json> --dry-run --json`
+   - `idleleo --lang en xray config apply --file <candidate.json> --json`
+8. **Direct-edit path.** If the user or a file tool already changed `overlay.json` on disk, compile it with `idleleo --lang en xray config apply --from-overlay --json`.
+9. **Verify**: `idleleo --lang en status --json`; report `newSha256`, `changed` and `backupDir`. On failure report `failurePoint` — the manager rolls config, overlay, manifest, metadata and the old service back automatically.
 
-### Step 3 · Collect Mode-Specific Parameters
+What overlay cannot express: `api`, `stats`, `transport`, and managed inbound/user/TLS fields. For those, use the dedicated managed command from `references/commands.md` instead of forcing them into overlay.
 
-Ask only the necessary questions for the chosen mode. Use defaults for everything else:
+## Exit Codes (see `references/exit-codes.md`)
 
-- **All modes**: Port (default 443), Email (auto), UUID (auto)
-- **Reality only**: Target domain (default www.microsoft.com), Add ws/gRPC (default No)
-- **TLS only**: Domain (required), Transport mode (default all)
-- **ws ONLY**: Transport mode (default all)
+`0` ok · `2` usage/schema invalid · `3` not found · `4` corrupt JSON · `6` permission · `7` locked/conflict/drift · `8` validator rejected · `9` service error · `10` rollback required · `13` I/O error.
 
-### Step 4 · Generate & Execute Non-Interactive Setup Script
+## References
 
-**This is the core. The AI must read the project source code to understand the installation flow, then generate a script that automates it.**
-
-#### How It Works
-
-The script uses install.sh's built-in `_TEST_MODE=1` mechanism:
-
-1. Download `install.sh` from GitHub
-2. Source it with `_TEST_MODE=1` — this loads all 80+ functions but skips the interactive main menu (guarded at L7 and L5628)
-3. Override interactive functions with non-interactive versions that use pre-set values
-4. Call the appropriate `install_xray_*` function directly
-
-#### What the AI Must Do
-
-Before generating the script, the AI should **read the project source** (`install.sh`) to understand:
-
-1. **Which `install_xray_*` function to call** and its call chain:
-   - `install_xray_reality` → `is_root, check_system, dependency_install, basic_optimization, create_directory, old_config_exist_check, ip_check, xray_install, port_set, email_set, UUID_set, target_set, serverNames_set, keys_set, shortIds_set, xray_reality_add_more_choose, transport_qr, firewall_set, stop_service_all, port_exist_check, reality_balance_add_fq, reality_nginx_add_fq, xray_conf_add, install_config_reality, tls_type, basic_information, enable_process_systemd, auto_update, service_restart, setup_auto_clean_logs, vless_link_image_choice, show_information`
-   - `install_xray_ws_tls` → similar chain with `domain_check, transport_choose, ws_inbound_port_set, grpc_inbound_port_set, xhttp_inbound_port_set, ws_path_set, grpc_path_set, xhttp_path_set` instead of Reality-specific functions
-   - `install_xray_ws_only` and `install_xray_xtls_only` → simplified chains
-
-2. **Which functions are interactive** and need overriding — any function that calls `read_optimize` or `read -r` is interactive. Key ones:
-   - `ip_check`, `port_set`, `email_set`, `UUID_set` — common to all modes
-   - `target_set`, `serverNames_set`, `keys_set`, `shortIds_set`, `xray_reality_add_more_choose` — Reality only
-   - `domain_check`, `transport_choose` — TLS/ws only
-   - `ws_inbound_port_set`, `grpc_inbound_port_set`, `xhttp_inbound_port_set` — TLS/ws only
-   - `ws_path_set`, `grpc_path_set`, `xhttp_path_set` — TLS/ws only
-   - `firewall_set` — all modes
-   - `old_config_exist_check` — all modes
-
-3. **Which functions have side effects and MUST still execute** (not just set variables):
-   - `keys_set` — must call `xray x25519` to generate Reality key pair
-   - `shortIds_set` — must call `openssl rand -hex 8`
-   - `install_config_*` — must write config JSON file
-   - `transport_qr` — non-interactive but must run before `install_config_*` (maps variables to `art*` prefix)
-
-4. **Key variables** each override function must set — read the function source to determine exact variable names and expected values
-
-5. **Helper functions available** after sourcing: `get_public_ip`, `generate_random_port`, `UUIDv5_tranc`, `_transport_set_shell_mode`, `update_json_config`, etc.
-
-For detailed mode call chains and variable references, see `references/modes.md`.
-
-#### Critical Rules for Script Generation
-
-- **New installations only**: Skill templates only support new installations. If `/etc/idleleo/conf/install_config.json` already exists, the template refuses to proceed (regardless of any mode setting) and directs the user to run `idleleo` on the server. There is no bypass — reinstall, mode change, and clean install must all be done via `idleleo`, which provides verified transactional reconfiguration with backup and rollback.
-- Set `old_config_status="off"` to skip all old-config-related interactions
-- Override `firewall_set` as no-op — user can configure later via `idleleo`
-- `keys_set` override must still call `${xray_bin_dir}/xray x25519` — keys cannot be pre-set. Use the project's `parse_reality_public_key` helper to handle Xray version differences. Variables are `privateKey` (camelCase) and `password` (which holds the public key), NOT `private_key`/`public_key`. **Do NOT echo `privateKey` or `password` to stdout — they are secrets.**
-- `shortIds_set` override must still call `openssl rand -hex 8` (or `generate_reality_short_id` if available). **Do NOT echo `shortIds` to stdout — it is a secret.**
-- `UUID_set` override must pass an argument to `UUIDv5_tranc` — `UUIDv5_tranc` with no argument returns empty. Generate a random char string first: `UUID5_char="$(head -n 10 /dev/urandom | md5sum | head -c ${random_num})"`. **Do NOT echo the full UUID value to stdout — confirm generation without leaking the value.**
-- `transport_qr` is non-interactive, do NOT override it — let it run after setting transport variables
-- After `install_xray_*` completes, read `/etc/idleleo/conf/install_config.json` for connection info (path is `conf/`, NOT `info/`). **Do NOT `cat` the full config to stdout — it contains UUID, privateKey, password, shortIds, host, and other secrets. Use `safe_print_config_summary` from `.github/test/redact.sh` instead.**
-- `transport_mode` accepts onlyws/onlygRPC/onlyxhttp/wsxhttp/wsgRPCxhttp — there is NO `"all"` value
-- `ip_check` override must set `local_ip` and `ip_version` (NOT `IP`)
-- Inbound port overrides must set `xport`/`gport`/`xhttpport` (NOT `ws_port`/`grpc_port`/`xhttp_port`)
-- Path overrides must set `path`/`serviceName`/`xhttppath` (NOT `ws_path`/`grpc_path`/`xhttp_path`)
-- `generate_random_port` requires min/max arguments
-- `email_set` override must set `custom_email` (NOT `email`) — the variable name in install.sh is `custom_email`
-- `xray_reality_add_more_choose` override must set `reality_add_more` (NOT `add_more`) and `transport_mode` (NOT `ws_grpc_mode`) — these are the correct variable names in install.sh
-- **Secret redaction**: Templates must NOT output `privateKey`, `password`, `shortIds`, `UUID` values, or the full `install_config.json` to stdout/stderr. Use `safe_print_config_summary` from `.github/test/redact.sh` for safe diagnostics. For `journalctl` output, pipe through `redact_text_for_diagnostics`.
-- **Syntax check**: After downloading `install.sh`, always run `bash -n "$INSTALL_SH"` before sourcing it to catch syntax errors early.
-- **Release pinning**: Production templates read `shell_online_version` and `shell_release_sha256` from the API metadata, then download `install.sh` from the matching immutable GitHub Release and verify its SHA-256. `XRAY_INSTALL_URL` is reserved for explicit developer/local testing and is never inferred.
-
-#### Template Scripts
-
-Reference templates are available in `assets/`:
-- `assets/setup-reality.sh` — Reality mode template
-- `assets/setup-tls.sh` — TLS mode template
-
-These templates show the override pattern. The AI must still read install.sh source to verify function signatures before using them, as the project evolves.
-
-### Step 5 · Post-Installation Verification
-
-After installation, run the quality checklist from `references/checklist.md`:
-
-**P0 checks (must pass)**:
-1. `systemctl is-active xray` → `active`
-2. `/etc/idleleo/conf/xray/config.json` is valid JSON
-3. `/etc/idleleo/conf/install_config.json` exists and is parseable (path is `conf/`, NOT `info/`)
-4. (TLS mode) `systemctl is-active nginx` → `active`
-
-**P1 checks (should pass)**:
-1. VLESS link generated correctly from config data
-2. BBR enabled: `sysctl net.ipv4.tcp_congestion_control`
-3. Auto-update crontab entry exists
-
-### Step 6 · Report Results
-
-After successful installation:
-
-1. **Retrieve connection info**: Use `safe_print_config_summary /etc/idleleo/conf/install_config.json` from `.github/test/redact.sh` to get a safe summary (no secrets). For full connection info, use `idleleo` → option 18 on the server. **Do NOT `cat` the full config in CI logs or untrusted environments — it contains UUID, privateKey, password, shortIds, and other secrets.**
-2. **Generate VLESS link** from config data (construct the URL based on mode: Reality uses `security=reality&pbk=&sid=`, TLS uses `security=tls&type=ws/grpc`)
-3. **Recommend security hardening**: BBR (option 28), Fail2ban (option 29), auto-update (option 27)
-4. **Client guide**: v2rayN (Windows), V2rayU (macOS), Shadowrocket (iOS), v2rayNG (Android)
-
-If any P0 check fails, consult `references/troubleshooting.md` for diagnosis.
-
----
-
-## Management Operations
-
-After installation, manage via `idleleo` command or direct system commands:
-
-| Task | Menu Option | Direct Command |
-|------|-------------|---------------|
-| View connection info | 18 | `idleleo` → 18 (safe on server) or `safe_print_config_summary /etc/idleleo/conf/install_config.json` (redacted) |
-| Restart services | 20 | `systemctl restart xray nginx` |
-| Service status | 23 | `systemctl status xray nginx` |
-| View access logs | 16 | Use menu option 16; redact before copying into shared output |
-| View error logs | 17 | Use menu option 17; pipe manual output through `redact_text_for_diagnostics` |
-| Add/remove user | 14/15 | `idleleo` → 14/15 |
-| Change UUID/port | 7/8 | `idleleo` → 7/8 |
-| Update Xray/script | 1/0 | `idleleo` → 1/0 |
-| BBR acceleration | 28 | `idleleo` → 28 |
-| Fail2ban | 29 | `idleleo` → 29 |
-| Traffic blocker | 31 | `idleleo` → 31 |
-| Backup | 34 | `tar czf xray-backup-$(date +%Y%m%d).tar.gz /etc/idleleo/` |
-| Uninstall | 36 | `idleleo` → 36 |
-
----
-
-## AI Interaction Guidelines
-
-### Core Principle: Automate Everything
-
-1. **Ask** → Collect server access and preferences (2-3 questions max)
-2. **Verify** → Run pre-flight checks on the server
-3. **Read** → Understand the project source to know what to override
-4. **Generate** → Create non-interactive setup script based on source understanding
-5. **Execute** → Run on server via SSH
-6. **Verify** → Run post-installation checklist
-7. **Report** → Show VLESS link, client guide, and security recommendations
-
-### Important Notes
-
-- Script requires **root access**
-- **Reality mode** is the recommended default — no domain needed, strong disguise
-- Always read the actual `install.sh` source to verify function signatures and variable names before generating scripts — the project evolves
-- `keys_set` and `shortIds_set` must still call their respective binaries — cannot be pre-set
-- `transport_qr` must run before `install_config_*` — do NOT override it
-- Always recommend **BBR** and **auto-update** after installation
-- If installation fails, consult `references/troubleshooting.md` before retrying
-- After successful installation, verify against `references/checklist.md` P0 items
+- Install: `references/install.md`
+- Command catalog: `references/commands.md`
+- Overlay cookbook and templates: `references/overlay-cookbook.md`
+- Exit codes and JSON fields: `references/exit-codes.md`
+- Quality checklist: `references/checklist.md`
+- Troubleshooting and recovery: `references/troubleshooting.md`
+- Migration from the Bash installer: `references/migration-from-bash.md`

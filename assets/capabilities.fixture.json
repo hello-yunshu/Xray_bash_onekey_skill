@@ -1,0 +1,2363 @@
+{
+  "binary": "idleleo",
+  "commands": [
+    {
+      "path": "backup create",
+      "flags": [
+        "--container",
+        "--help",
+        "--include-geodata",
+        "--json",
+        "--out VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "backup recover",
+      "flags": [
+        "--container",
+        "--dry-run",
+        "--help",
+        "--json",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "backup restore",
+      "flags": [
+        "--allow-cross-arch",
+        "--archive VALUE",
+        "--container",
+        "--dry-run",
+        "--help",
+        "--json",
+        "--no-pre-backup",
+        "--yes"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "backup verify",
+      "flags": [
+        "--archive VALUE",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "bridge activate",
+      "flags": [
+        "--container",
+        "--crontab VALUE",
+        "--fault VALUE",
+        "--help",
+        "--json"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "bridge audit",
+      "flags": [
+        "--help",
+        "--json",
+        "--summary"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "bridge deactivate",
+      "flags": [
+        "--container",
+        "--export VALUE",
+        "--help",
+        "--json"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "bridge prepare",
+      "flags": [
+        "--acknowledge-custom",
+        "--candidate VALUE",
+        "--candidate-manifest VALUE",
+        "--container",
+        "--fault VALUE",
+        "--help",
+        "--json",
+        "--recovery VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "bridge recover",
+      "flags": [
+        "--container",
+        "--help",
+        "--json"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "bridge status",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "bridge validate",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--nginx VALUE",
+        "--xray VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "capabilities",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "change recover",
+      "flags": [
+        "--container",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "change set-inbound-port",
+      "flags": [
+        "--container",
+        "--fault VALUE",
+        "--help",
+        "--inbound VALUE",
+        "--json",
+        "--path VALUE",
+        "--port VALUE",
+        "--sandbox VALUE",
+        "--service VALUE",
+        "--validator VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "config inspect",
+      "flags": [
+        "--help",
+        "--json",
+        "--path VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "container down",
+      "flags": [
+        "--container",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "container status",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "container supervise",
+      "flags": [
+        "--container",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "container up",
+      "flags": [
+        "--container",
+        "--dry-run",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "deps check",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "deps install",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--yes"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "doctor",
+      "flags": [
+        "--client-probe",
+        "--deep",
+        "--help",
+        "--json",
+        "--probe-expect VALUE",
+        "--probe-url VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "fail2ban banned",
+      "flags": [
+        "--help",
+        "--jail VALUE",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "fail2ban install",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--no-install-package",
+        "--no-nginx-no-host",
+        "--no-nginx-tls-error"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "fail2ban jail disable",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--name VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "fail2ban jail enable",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--name VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "fail2ban status",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "fail2ban trust add",
+      "flags": [
+        "--container",
+        "--help",
+        "--ip VALUE",
+        "--jail VALUE",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "fail2ban trust del",
+      "flags": [
+        "--container",
+        "--help",
+        "--ip VALUE",
+        "--jail VALUE",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "fail2ban unban",
+      "flags": [
+        "--help",
+        "--ip VALUE",
+        "--jail VALUE",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "fail2ban uninstall",
+      "flags": [
+        "--container",
+        "--force",
+        "--help",
+        "--json"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "help",
+      "flags": [],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "language",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "language set",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--locale VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "language show",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "metadata export",
+      "flags": [
+        "--help",
+        "--json",
+        "--out VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "metadata import",
+      "flags": [
+        "--container",
+        "--from VALUE",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "net dns",
+      "flags": [
+        "--domain VALUE",
+        "--help",
+        "--json",
+        "--policy VALUE",
+        "--resolver VALUE",
+        "--server-ipv4 VALUE",
+        "--server-ipv6 VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "net firewall apply",
+      "flags": [
+        "--container",
+        "--dry-run",
+        "--family VALUE",
+        "--help",
+        "--json",
+        "--tcp VALUE",
+        "--udp VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "net firewall revert",
+      "flags": [
+        "--container",
+        "--dry-run",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "net firewall status",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "net listeners",
+      "flags": [
+        "--help",
+        "--json",
+        "--port VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "net overlap",
+      "flags": [
+        "--help",
+        "--json",
+        "--left VALUE",
+        "--right VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "net public",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "net runtime",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "ops summary",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "ops system",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "recover",
+      "flags": [
+        "--container",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "repair",
+      "flags": [
+        "--container",
+        "--dry-run",
+        "--fix-lock",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "rill auto confirm",
+      "flags": [
+        "--container",
+        "--help",
+        "--json"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill auto revoke",
+      "flags": [
+        "--container",
+        "--help",
+        "--json"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill auto status",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill candidate-failure",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--reason VALUE",
+        "--root VALUE",
+        "--sandbox VALUE",
+        "--stage VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill candidate-guard",
+      "flags": [
+        "--file VALUE",
+        "--help",
+        "--json",
+        "--root VALUE",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill diagnose",
+      "flags": [
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill download-candidate",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--root VALUE",
+        "--sandbox VALUE",
+        "--sha256 VALUE",
+        "--url VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill fuse-ack",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill host-health",
+      "flags": [
+        "--help",
+        "--json",
+        "--root VALUE",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill install",
+      "flags": [
+        "--bundle VALUE",
+        "--bundle-sha256 VALUE",
+        "--container",
+        "--help",
+        "--helper VALUE",
+        "--helper-sha256 VALUE",
+        "--json",
+        "--pin VALUE",
+        "--release-base-url VALUE",
+        "--release-version VALUE",
+        "--sandbox VALUE",
+        "--upgrade",
+        "--yes"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill mode",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill post-verify",
+      "flags": [
+        "--help",
+        "--json",
+        "--root VALUE",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill reconcile",
+      "flags": [
+        "--candidate VALUE",
+        "--channel VALUE",
+        "--container",
+        "--help",
+        "--installed VALUE",
+        "--json",
+        "--root VALUE",
+        "--sandbox VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill reconfigure",
+      "flags": [
+        "--action VALUE",
+        "--container",
+        "--force",
+        "--help",
+        "--json",
+        "--root VALUE",
+        "--sandbox VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill refresh-main",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--main VALUE",
+        "--root VALUE",
+        "--sandbox VALUE",
+        "--src VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill reload-manager",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--root VALUE",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill replace-candidate",
+      "flags": [
+        "--candidate VALUE",
+        "--container",
+        "--help",
+        "--json",
+        "--main VALUE",
+        "--root VALUE",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill rillml",
+      "flags": [
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill route-stage",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill self-check",
+      "flags": [
+        "--help",
+        "--json",
+        "--root VALUE",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill status",
+      "flags": [
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill sync-helpers",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--root VALUE",
+        "--sandbox VALUE",
+        "--src VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill timeline",
+      "flags": [
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill uninstall",
+      "flags": [
+        "--abort",
+        "--container",
+        "--help",
+        "--json",
+        "--purge",
+        "--sandbox VALUE",
+        "--yes"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill units",
+      "flags": [
+        "--action VALUE",
+        "--container",
+        "--help",
+        "--json",
+        "--payload VALUE",
+        "--root VALUE",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill verify",
+      "flags": [
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "rill verify-static",
+      "flags": [
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "schedule alert",
+      "flags": [
+        "--detail VALUE",
+        "--help",
+        "--job VALUE",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "schedule cert-assert",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "schedule install",
+      "flags": [
+        "--acme-directory VALUE",
+        "--acme-email VALUE",
+        "--acme-production",
+        "--alert-webhook VALUE",
+        "--auto-update",
+        "--cert-domain VALUE",
+        "--cert-key-out VALUE",
+        "--cert-out VALUE",
+        "--cert-webroot VALUE",
+        "--container",
+        "--geodata-url VALUE",
+        "--help",
+        "--interval VALUE",
+        "--json"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "schedule remove",
+      "flags": [
+        "--container",
+        "--help",
+        "--json"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "schedule run",
+      "flags": [
+        "--help",
+        "--job VALUE",
+        "--jobs VALUE",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "schedule status",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "service disable",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--unit VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "service enable",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--unit VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "service logs",
+      "flags": [
+        "--help",
+        "--json",
+        "--lines VALUE",
+        "--unit VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "service reload",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--unit VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "service restart",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--unit VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "service start",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--unit VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "service status",
+      "flags": [
+        "--help",
+        "--json",
+        "--unit VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "service stop",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--unit VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "show",
+      "flags": [
+        "--help",
+        "--json",
+        "--path VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "speedtest",
+      "flags": [
+        "--bytes VALUE",
+        "--help",
+        "--json",
+        "--samples VALUE",
+        "--server VALUE",
+        "--timeout VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "stats",
+      "flags": [
+        "--container",
+        "--help",
+        "--interval VALUE",
+        "--json",
+        "--listen VALUE",
+        "--managed-systemd",
+        "--path VALUE",
+        "--pattern VALUE",
+        "--reset",
+        "--samples VALUE",
+        "--sandbox VALUE",
+        "--service VALUE",
+        "--timeout VALUE",
+        "--validator VALUE",
+        "--watch",
+        "--yes"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "stats disable",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--managed-systemd",
+        "--sandbox VALUE",
+        "--service VALUE",
+        "--validator VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "stats enable",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--managed-systemd",
+        "--sandbox VALUE",
+        "--service VALUE",
+        "--validator VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "stats repair-listen",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--listen VALUE",
+        "--sandbox VALUE",
+        "--service VALUE",
+        "--validator VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "stats reset",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--path VALUE",
+        "--pattern VALUE",
+        "--sandbox VALUE",
+        "--service VALUE",
+        "--validator VALUE",
+        "--yes"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "status",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "tcp apply",
+      "flags": [
+        "--confirm",
+        "--help",
+        "--json",
+        "--profile VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "tcp base",
+      "flags": [
+        "--container",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "tcp plan",
+      "flags": [
+        "--help",
+        "--json",
+        "--profile VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "tcp rollback",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "tcp status",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "uninstall",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--keep-nginx-conf",
+        "--purge"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "update apply",
+      "flags": [
+        "--allow-major",
+        "--container",
+        "--help",
+        "--json",
+        "--manifest-url VALUE",
+        "--script",
+        "--yes"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "update check",
+      "flags": [
+        "--help",
+        "--json",
+        "--manifest-url VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "update component",
+      "flags": [
+        "--component VALUE",
+        "--container",
+        "--help",
+        "--json",
+        "--manifest-url VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "update configure",
+      "flags": [
+        "--container",
+        "--help",
+        "--install-path VALUE",
+        "--json",
+        "--manifest-url VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "update nginx",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--json",
+        "--manifest VALUE",
+        "--no-restart",
+        "--tested-manifest-url VALUE",
+        "--tested-version VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "update preflight",
+      "flags": [
+        "--component VALUE",
+        "--help",
+        "--json",
+        "--manifest VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "update status",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "update xray",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--json",
+        "--manifest VALUE",
+        "--no-restart"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "version",
+      "flags": [],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray api enable",
+      "flags": [
+        "--api-port VALUE",
+        "--api-server VALUE",
+        "--container",
+        "--fault VALUE",
+        "--help",
+        "--json",
+        "--path VALUE",
+        "--sandbox VALUE",
+        "--service VALUE",
+        "--validator VALUE",
+        "--xray VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray api status",
+      "flags": [
+        "--api-server VALUE",
+        "--help",
+        "--json",
+        "--path VALUE",
+        "--sandbox VALUE",
+        "--xray VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray balance add",
+      "flags": [
+        "--container",
+        "--help",
+        "--host VALUE",
+        "--json",
+        "--port VALUE",
+        "--probe",
+        "--upstream VALUE",
+        "--weight VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray balance list",
+      "flags": [
+        "--help",
+        "--json",
+        "--upstream VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray balance remove",
+      "flags": [
+        "--container",
+        "--help",
+        "--host VALUE",
+        "--json",
+        "--port VALUE",
+        "--upstream VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray block",
+      "flags": [
+        "--container",
+        "--dry-run",
+        "--geodata-url VALUE",
+        "--help",
+        "--json",
+        "--kind VALUE",
+        "--no-probe",
+        "--no-restart",
+        "--path VALUE",
+        "--value VALUE",
+        "--yes"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "xray block ads",
+      "flags": [
+        "--container",
+        "--disable",
+        "--enable",
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray block apply",
+      "flags": [
+        "--container",
+        "--dry-run",
+        "--geodata-url VALUE",
+        "--help",
+        "--json",
+        "--kind VALUE",
+        "--no-probe",
+        "--no-restart",
+        "--path VALUE",
+        "--value VALUE",
+        "--yes"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "xray block bittorrent",
+      "flags": [
+        "--container",
+        "--disable",
+        "--enable",
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray block country",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--path VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray block custom",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--kind VALUE",
+        "--path VALUE",
+        "--value VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray block off",
+      "flags": [
+        "--container",
+        "--dry-run",
+        "--geodata-url VALUE",
+        "--help",
+        "--json",
+        "--kind VALUE",
+        "--no-probe",
+        "--no-restart",
+        "--path VALUE",
+        "--value VALUE",
+        "--yes"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "xray block private-ip",
+      "flags": [
+        "--container",
+        "--disable",
+        "--enable",
+        "--help",
+        "--json",
+        "--sandbox VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray block status",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray cert auto-update",
+      "flags": [
+        "--cert-out VALUE",
+        "--container",
+        "--domain VALUE",
+        "--help",
+        "--json",
+        "--key-out VALUE",
+        "--webroot VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray cert clear",
+      "flags": [
+        "--container",
+        "--dry-run",
+        "--expected-plan-sha256 VALUE",
+        "--help",
+        "--include-plan-sha256",
+        "--json",
+        "--yes"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "xray cert issue",
+      "flags": [
+        "--account-dir VALUE",
+        "--account-key VALUE",
+        "--ca-cert VALUE",
+        "--cert-group VALUE",
+        "--cert-out VALUE",
+        "--challenge VALUE",
+        "--directory VALUE",
+        "--dns-hook VALUE",
+        "--dns-nameserver VALUE",
+        "--dns-polling-interval VALUE",
+        "--dns-propagation-timeout VALUE",
+        "--dns-provider VALUE",
+        "--dns-resolver VALUE",
+        "--dns-skip-propagation-check",
+        "--dns-tsig-algorithm VALUE",
+        "--dns-tsig-key VALUE",
+        "--dns-tsig-secret VALUE",
+        "--dns-zone VALUE",
+        "--domain VALUE",
+        "--eab-hmac VALUE",
+        "--eab-kid VALUE",
+        "--email VALUE",
+        "--force",
+        "--help",
+        "--insecure-skip-verify",
+        "--json",
+        "--key-out VALUE",
+        "--legacy-acme-sh",
+        "--no-staging-check",
+        "--production",
+        "--reload-command VALUE",
+        "--renew-before VALUE",
+        "--standalone",
+        "--state VALUE",
+        "--takeover",
+        "--webroot VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray cert renew",
+      "flags": [
+        "--account-dir VALUE",
+        "--account-key VALUE",
+        "--ca-cert VALUE",
+        "--cert-group VALUE",
+        "--cert-out VALUE",
+        "--challenge VALUE",
+        "--directory VALUE",
+        "--dns-hook VALUE",
+        "--dns-nameserver VALUE",
+        "--dns-polling-interval VALUE",
+        "--dns-propagation-timeout VALUE",
+        "--dns-provider VALUE",
+        "--dns-resolver VALUE",
+        "--dns-skip-propagation-check",
+        "--dns-tsig-algorithm VALUE",
+        "--dns-tsig-key VALUE",
+        "--dns-tsig-secret VALUE",
+        "--dns-zone VALUE",
+        "--domain VALUE",
+        "--dry-run",
+        "--eab-hmac VALUE",
+        "--eab-kid VALUE",
+        "--email VALUE",
+        "--force",
+        "--help",
+        "--insecure-skip-verify",
+        "--json",
+        "--key-out VALUE",
+        "--legacy-acme-sh",
+        "--production",
+        "--reload-command VALUE",
+        "--renew-before VALUE",
+        "--standalone",
+        "--state VALUE",
+        "--takeover",
+        "--webroot VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "xray cert revoke",
+      "flags": [
+        "--account-dir VALUE",
+        "--account-key VALUE",
+        "--ca-cert VALUE",
+        "--cert-group VALUE",
+        "--cert-out VALUE",
+        "--challenge VALUE",
+        "--directory VALUE",
+        "--dns-hook VALUE",
+        "--dns-nameserver VALUE",
+        "--dns-polling-interval VALUE",
+        "--dns-propagation-timeout VALUE",
+        "--dns-provider VALUE",
+        "--dns-resolver VALUE",
+        "--dns-tsig-algorithm VALUE",
+        "--dns-tsig-key VALUE",
+        "--dns-tsig-secret VALUE",
+        "--dns-zone VALUE",
+        "--domain VALUE",
+        "--eab-hmac VALUE",
+        "--eab-kid VALUE",
+        "--email VALUE",
+        "--help",
+        "--insecure-skip-verify",
+        "--json",
+        "--key-out VALUE",
+        "--production",
+        "--reload-command VALUE",
+        "--renew-before VALUE",
+        "--state VALUE",
+        "--webroot VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray cert status",
+      "flags": [
+        "--cert VALUE",
+        "--help",
+        "--json",
+        "--key VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray config apply",
+      "flags": [
+        "--allow-non-loopback",
+        "--container",
+        "--dry-run",
+        "--file VALUE",
+        "--from-overlay",
+        "--help",
+        "--json",
+        "--no-probe",
+        "--no-restart",
+        "--path VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "xray config diff",
+      "flags": [
+        "--allow-non-loopback",
+        "--file VALUE",
+        "--help",
+        "--json",
+        "--path VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray config edit",
+      "flags": [
+        "--add-transport VALUE",
+        "--allow-non-loopback",
+        "--cert VALUE",
+        "--cert-key VALUE",
+        "--confirm-reality-rotation VALUE",
+        "--container",
+        "--domain VALUE",
+        "--dry-run",
+        "--fp VALUE",
+        "--grpc-port VALUE",
+        "--grpc-service-name VALUE",
+        "--help",
+        "--host VALUE",
+        "--json",
+        "--listen VALUE",
+        "--no-freedom-allow-rule",
+        "--no-probe",
+        "--no-restart",
+        "--path VALUE",
+        "--port VALUE",
+        "--public-port VALUE",
+        "--redirect-port VALUE",
+        "--relay-listen-port VALUE",
+        "--relay-target VALUE",
+        "--rewrite-config",
+        "--rotate-reality-private-key",
+        "--server-names VALUE",
+        "--short-id VALUE",
+        "--short-id-auto",
+        "--short-id-list",
+        "--short-id-remove VALUE",
+        "--spx VALUE",
+        "--target VALUE",
+        "--transport VALUE",
+        "--uuid VALUE",
+        "--uuid5 VALUE",
+        "--ws-path VALUE",
+        "--ws-port VALUE",
+        "--xhttp-path VALUE",
+        "--xhttp-port VALUE",
+        "--yes"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "xray config overlay show",
+      "flags": [
+        "--help",
+        "--json",
+        "--path VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray config rebaseline",
+      "flags": [
+        "--accept",
+        "--container",
+        "--help",
+        "--json",
+        "--no-check",
+        "--path VALUE",
+        "--reason VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray config validate",
+      "flags": [
+        "--allow-non-loopback",
+        "--file VALUE",
+        "--help",
+        "--json",
+        "--path VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray generate",
+      "flags": [
+        "--allow-non-loopback",
+        "--backend VALUE",
+        "--cert VALUE",
+        "--cert-key VALUE",
+        "--domain VALUE",
+        "--email VALUE",
+        "--flow VALUE",
+        "--force",
+        "--fragments-out VALUE",
+        "--from-config VALUE",
+        "--grpc-port VALUE",
+        "--help",
+        "--json",
+        "--listen VALUE",
+        "--mode VALUE",
+        "--nginx-bin VALUE",
+        "--nginx-out VALUE",
+        "--out VALUE",
+        "--path VALUE",
+        "--port VALUE",
+        "--private-key VALUE",
+        "--private-key-file VALUE",
+        "--public-port VALUE",
+        "--redirect-port VALUE",
+        "--role VALUE",
+        "--server-names VALUE",
+        "--service-name VALUE",
+        "--short-id VALUE",
+        "--target VALUE",
+        "--transport VALUE",
+        "--unknown-sni-policy VALUE",
+        "--uuid VALUE",
+        "--uuid5 VALUE",
+        "--ws-port VALUE",
+        "--xhttp-port VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray guard set",
+      "flags": [
+        "--container",
+        "--decoy-cert VALUE",
+        "--decoy-domain VALUE",
+        "--decoy-ip VALUE",
+        "--decoy-key VALUE",
+        "--dry-run",
+        "--help",
+        "--json",
+        "--policy VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "xray guard show",
+      "flags": [
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray install",
+      "flags": [
+        "--allow-non-loopback",
+        "--backend VALUE",
+        "--binary VALUE",
+        "--cert VALUE",
+        "--cert-key VALUE",
+        "--container",
+        "--domain VALUE",
+        "--email VALUE",
+        "--external-nginx-managed",
+        "--flow VALUE",
+        "--grpc-port VALUE",
+        "--help",
+        "--json",
+        "--keep-config",
+        "--listen VALUE",
+        "--listen-port VALUE",
+        "--local-ip VALUE",
+        "--mode VALUE",
+        "--nginx-bin VALUE",
+        "--no-freedom-allow-rule",
+        "--no-service",
+        "--path VALUE",
+        "--port VALUE",
+        "--private-key VALUE",
+        "--private-key-file VALUE",
+        "--public-port VALUE",
+        "--redirect-port VALUE",
+        "--rewrite-config",
+        "--role VALUE",
+        "--server-names VALUE",
+        "--service-name VALUE",
+        "--short-id VALUE",
+        "--target VALUE",
+        "--transport VALUE",
+        "--unknown-sni-policy VALUE",
+        "--uuid VALUE",
+        "--uuid5 VALUE",
+        "--ws-port VALUE",
+        "--xhttp-port VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray logs clean",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--yes"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray logs rotate",
+      "flags": [
+        "--container",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray logs show",
+      "flags": [
+        "--follow",
+        "--help",
+        "--json",
+        "--kind VALUE",
+        "--lines VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray nginx-files",
+      "flags": [
+        "--container",
+        "--content VALUE",
+        "--firewall",
+        "--help",
+        "--host VALUE",
+        "--json",
+        "--name VALUE",
+        "--port VALUE",
+        "--upstream VALUE",
+        "--weight VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray recover",
+      "flags": [
+        "--container",
+        "--help",
+        "--json"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray reinstall",
+      "flags": [
+        "--container",
+        "--dir VALUE",
+        "--dry-run",
+        "--edit",
+        "--help",
+        "--json",
+        "--json",
+        "--nginx VALUE",
+        "--service VALUE",
+        "--set VALUE",
+        "--skip-validate",
+        "--validator VALUE",
+        "--yes"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "xray relay",
+      "flags": [
+        "--force",
+        "--help",
+        "--json",
+        "--listen-address VALUE",
+        "--listen-port VALUE",
+        "--out VALUE",
+        "--target VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray share",
+      "flags": [
+        "--help",
+        "--host VALUE",
+        "--inbound VALUE",
+        "--json",
+        "--path VALUE",
+        "--public-port VALUE",
+        "--public-security VALUE",
+        "--qr",
+        "--user VALUE",
+        "--write-info"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray target-probe",
+      "flags": [
+        "--help",
+        "--host VALUE",
+        "--json",
+        "--port VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray tls",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--version VALUE"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray traffic",
+      "flags": [
+        "--duration VALUE",
+        "--help",
+        "--interface VALUE",
+        "--json",
+        "--port VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray uninstall",
+      "flags": [
+        "--container",
+        "--help",
+        "--json",
+        "--keep-nginx-conf",
+        "--purge"
+      ],
+      "mutating": true,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray user add",
+      "flags": [
+        "--api-server VALUE",
+        "--container",
+        "--email VALUE",
+        "--experimental-hot",
+        "--fault VALUE",
+        "--flow VALUE",
+        "--help",
+        "--inbound VALUE",
+        "--json",
+        "--level VALUE",
+        "--managed-systemd",
+        "--path VALUE",
+        "--sandbox VALUE",
+        "--service VALUE",
+        "--short-id VALUE",
+        "--uuid VALUE",
+        "--validator VALUE",
+        "--xray VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray user email",
+      "flags": [
+        "--container",
+        "--dry-run",
+        "--email VALUE",
+        "--fault VALUE",
+        "--help",
+        "--inbound VALUE",
+        "--json",
+        "--managed-systemd",
+        "--new-email VALUE",
+        "--path VALUE",
+        "--sandbox VALUE",
+        "--service VALUE",
+        "--uuid VALUE",
+        "--validator VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": true
+    },
+    {
+      "path": "xray user list",
+      "flags": [
+        "--help",
+        "--inbound VALUE",
+        "--json",
+        "--path VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray user remove",
+      "flags": [
+        "--api-server VALUE",
+        "--container",
+        "--email VALUE",
+        "--experimental-hot",
+        "--fault VALUE",
+        "--flow VALUE",
+        "--help",
+        "--inbound VALUE",
+        "--json",
+        "--level VALUE",
+        "--managed-systemd",
+        "--path VALUE",
+        "--sandbox VALUE",
+        "--service VALUE",
+        "--short-id VALUE",
+        "--uuid VALUE",
+        "--validator VALUE",
+        "--xray VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": false
+    },
+    {
+      "path": "xray user uuid",
+      "flags": [
+        "--container",
+        "--dry-run",
+        "--email VALUE",
+        "--fault VALUE",
+        "--help",
+        "--inbound VALUE",
+        "--json",
+        "--managed-systemd",
+        "--new-uuid VALUE",
+        "--path VALUE",
+        "--sandbox VALUE",
+        "--service VALUE",
+        "--uuid VALUE",
+        "--uuid5 VALUE",
+        "--validator VALUE"
+      ],
+      "mutating": false,
+      "supportsJson": true,
+      "supportsDryRun": true
+    }
+  ],
+  "config": {
+    "runtimeConfig": "/etc/idleleo/conf/xray/config.json",
+    "overlayFile": "/etc/idleleo/conf/xray/overlay.json",
+    "manifestFile": "/etc/idleleo/conf/xray/manifest.json",
+    "metadataFile": "/etc/idleleo/v1/metadata.json",
+    "ownership": "managed",
+    "reservedInboundTags": [
+      "VLESS-Reality-in",
+      "VLESS-ws-in",
+      "VLESS-gRPC-in",
+      "VLESS-xhttp-in",
+      "api"
+    ],
+    "reservedOutboundTags": [
+      "direct",
+      "blocked"
+    ],
+    "reservedPorts": [
+      9403,
+      9404,
+      9443,
+      9444
+    ],
+    "allowedKeys": [
+      "dns",
+      "routing",
+      "outbounds",
+      "inbounds",
+      "log",
+      "policy",
+      "observatory",
+      "burstObservatory",
+      "fakedns",
+      "reverse",
+      "metrics",
+      "browserForwarder"
+    ],
+    "forbiddenKeys": [
+      "api",
+      "stats",
+      "transport"
+    ],
+    "overlaySchemaVersion": 1
+  },
+  "exitCodes": {
+    "conflict": 7,
+    "corrupt": 4,
+    "locked": 7,
+    "notFound": 3,
+    "ok": 0,
+    "permission": 6,
+    "rollback": 10,
+    "service": 9,
+    "usage": 2,
+    "validation": 8
+  },
+  "globalFlags": [
+    "--root VALUE",
+    "--lang VALUE",
+    "--json",
+    "--help",
+    "--version"
+  ],
+  "schemaVersion": 1,
+  "version": "v0.0.0-20261225141755-76f767772556+dirty"
+}

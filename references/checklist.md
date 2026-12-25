@@ -1,60 +1,54 @@
-# Deployment Quality Checklist
+# Quality Checklist (Go Manager)
 
-Pre-flight and post-flight checklist for AI-driven Xray deployment. All P0 items must pass before reporting success.
+Pre-flight and post-flight checks for AI-driven install and changes with the **idleleo Go manager**.
+All P0 items must pass before reporting success.
 
 ## P0 — Must Pass (Blockers)
 
-- [ ] **OS compatibility**: Target is Debian 12+ / Ubuntu 24.04+ / CentOS Stream 10+
-- [ ] **Architecture**: x86_64 or aarch64 confirmed
-- [ ] **Root access**: Running as root or with sudo
-- [ ] **Port availability**: 443 (or chosen port) not in use by other services
-- [ ] **Network reachability**: Server can reach GitHub (for downloading install.sh and binaries)
-- [ ] **install.sh sourced**: `_TEST_MODE=1` mechanism loads all functions without errors
-- [ ] **Interactive functions overridden**: All `read -r` / `read_optimize` functions replaced with non-interactive versions
-- [ ] **old_config_status set**: Must be `"off"` to skip old config interactions
-- [ ] **keys_set still calls binary**: `xray x25519` must execute to generate Reality key pair
-- [ ] **shortIds_set still calls binary**: `openssl rand -hex 8` must execute
-- [ ] **transport_qr NOT overridden**: Let it run after setting transport variables
-- [ ] **Xray service running**: `systemctl is-active xray` returns `active`
-- [ ] **Config file valid**: `/etc/idleleo/conf/xray/config.json` is valid JSON
-- [ ] **Connection info readable**: `/etc/idleleo/conf/install_config.json` exists and is parseable (path is `conf/`, NOT `info/`)
+### Fresh install
 
-## P1 — Should Pass (Important)
+- [ ] **OS/arch/root** — supported Linux, `x86_64` or `aarch64`, running as root
+- [ ] **Binary integrity** — `idleleo` and Xray core downloaded from official releases; checksums verified (and signature when available)
+- [ ] **Version match** — `idleleo version` reports the Go manager build intended for this install
+- [ ] **Dependencies** — `idleleo --lang en deps check --json` passes (or `deps install --yes` succeeded)
+- [ ] **Xray core binary** — `/tmp/xray-core/xray version` runs and reports a version
+- [ ] **Port free** — target port (default 443) is unused before install
+- [ ] **Install report** — `idleleo --lang en xray install ... --json` exited 0 with empty `warnings` or explained warnings
+- [ ] **Status clean** — `idleleo --lang en status --json` exits 0 and `drift` is empty
+- [ ] **Doctor** — `idleleo --lang en doctor --json` exits 0
+- [ ] **Service active** — `idleleo --lang en service status --json` reports the Xray unit active
+- [ ] **Share output** — `idleleo --lang en xray share --json` succeeds; only redacted details are reported to the user
 
-- [ ] **Nginx running** (TLS mode): `systemctl is-active nginx` returns `active`
-- [ ] **Nginx config valid** (TLS mode): `/usr/local/nginx/sbin/nginx -t` passes
-- [ ] **Certificate valid** (TLS mode): `acme.sh` issued certificate, not self-signed
-- [ ] **VLESS link generated**: Link format is correct and contains all required fields
-- [ ] **Firewall configured**: Chosen port open in iptables/nftables/ufw
-- [ ] **BBR enabled**: `sysctl net.ipv4.tcp_congestion_control` shows `bbr` (recommended)
-- [ ] **Auto-update enabled**: Crontab entry for auto_update.sh exists
-- [ ] **Log rotation configured**: logrotate config for Xray exists
+### Any change (edit / overlay apply / user change)
 
-## P2 — Nice to Have (Recommended)
+- [ ] **Read before write** — `status --json` and (for overlay) `xray config overlay show --json` were read first
+- [ ] **Preview shown** — `--dry-run --json`, or `validate` + `diff` output, was shown to the user
+- [ ] **User confirmed** — explicit confirmation before `--yes`
+- [ ] **Apply succeeded** — exit 0, `applied: true` (overlay) or `changed` fields as expected
+- [ ] **Disk consistent** — `idleleo --lang en status --json` still exits 0 with empty `drift` after the change
+- [ ] **Backup noted** — `backupDir` reported to the user (or a fresh `backup create` was made)
 
-- [ ] **Fail2ban installed** (option 29): Protects against brute force
-- [ ] **Traffic blocker configured** (option 31): Geo-based blocking if needed
-- [ ] **UUID is auto-generated**: Not a predictable or default value
-- [ ] **Port is non-default**: Not using 443 if in a restricted environment
-- [ ] **Backup created**: `/etc/idleleo/` backed up after installation
-- [ ] **Client guide provided**: User knows which client to use for their platform
+## P1 — Should Pass
 
-## P3 — Optional (Polish)
+- [ ] **Backup created** — `idleleo --lang en backup create --json` after successful install
+- [ ] **Scheduler** — `idleleo --lang en schedule status --json` checked; `schedule install --interval 3600 --json` offered
+- [ ] **Fail2ban** — `idleleo --lang en fail2ban status --json` checked; offered to install
+- [ ] **Traffic blocking** — `idleleo --lang en xray block status --json` checked; opt-in discussed
+- [ ] **TCP profile** — `idleleo --lang en tcp status --json` checked; BBR offered
+- [ ] **Logs** — `idleleo --lang en xray logs show --lines 100 --json` has no repeated errors
 
-- [ ] **DNS configured** (TLS mode): A record points to server IP
-- [ ] **Multiple users added**: Additional VLESS accounts if needed
-- [ ] **Load balancing configured**: Multiple backend servers if applicable
-- [ ] **Custom paths set**: Non-default ws/gRPC/xHTTP paths for obscurity
+## P2 — Nice to Have
 
-## Common Failure Patterns
+- [ ] **Update channel** — `idleleo --lang en update check --json` inspected and reported
+- [ ] **SNI guard** — `idleleo --lang en xray guard show --json` reviewed for TLS deployments
+- [ ] **Stats API** — `idleleo --lang en xray api status --json` reviewed when traffic stats are needed
+- [ ] **Client guide** — redacted Reality/TLS/ws/gRPC/xHTTP parameters summarized for the user
 
-| Pattern | Cause | Fix |
-|---------|-------|-----|
-| install.sh source fails | Network timeout downloading script | Retry, check GitHub access |
-| Xray won't start | Port already in use | `ss -tlnp \| grep <port>`, kill conflicting process |
-| Nginx SIGSEGV | glibc ABI mismatch on Ubuntu 24.04+ | Use musl-built Nginx binary |
-| Certificate fails | DNS not pointing to server | Verify A record, wait for propagation |
-| VLESS link invalid | Missing fields in install_config.json | Re-read config, reconstruct link manually |
-| Reality handshake fails | Target doesn't support TLS 1.3 + H2 | Use different target (e.g., www.microsoft.com) |
-| `keys_set` produces empty keys | xray binary not found | Verify xray_bin_dir path |
-| `transport_qr` sets wrong mode | Transport variables not set before calling | Set transport mode before calling install function |
+## Reporting Template
+
+After a successful operation report:
+1. Mode/transport and port (no secrets)
+2. `status --json` summary: service state, `drift`, warnings
+3. `backupDir` (if applicable)
+4. Redacted share summary (host/port only; links only if the user explicitly asks)
+5. Remaining P1/P2 suggestions
