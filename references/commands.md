@@ -60,6 +60,13 @@ Other `xray config edit` flags: `--listen`, `--public-port`, `--redirect-port`, 
 
 `xray config edit` only covers managed fields. For routing, DNS, extra outbounds/inbounds and similar use the overlay flow in `references/overlay-cookbook.md`.
 
+Overlay notes:
+- `validate`, `diff`, `overlay show` and `apply --dry-run` are read-only and never need `--yes`; all three cost nothing on disk.
+- `apply` (non-dry-run) and `rebaseline` require `--yes`; missing `--yes` exits 2 before reading or writing any file.
+- `ownership=manual` rejects every command that rewrites `config.json` (config apply/edit, block apply/off, user add/remove/uuid/email, api enable, stats enable/disable/repair-listen/cleanup-legacy, etc.) with exit 2 and `config ownership is manual`; only read-only commands, `--dry-run`, and `rebaseline --accept --yes` work.
+- `relay` and `tls-direct` installations do not support overlay: validate/diff/apply/rebaseline exit 12 with a message naming the unsupported mode and leave disk untouched.
+- On corrupt on-disk `overlay.json`, `overlay show --json` still exits 0 with valid JSON (`present=true`, `pending=true`, `warnings` contains `overlay-invalid`, no raw overlay); `validate` fails closed with exit 8 and `checkedWith=unavailable` if the Xray binary is missing.
+
 ## Deep Customization (overlay)
 
 | Task | Command |
@@ -69,9 +76,9 @@ Other `xray config edit` flags: `--listen`, `--public-port`, `--redirect-port`, 
 | Validate a candidate overlay | `idleleo --lang en xray config validate --file <candidate.json> --json` |
 | Structured diff vs live config | `idleleo --lang en xray config diff --file <candidate.json> --json` |
 | Preview apply (no disk writes) | `idleleo --lang en xray config apply --file <candidate.json> --dry-run --json` |
-| Apply overlay (commit) | `idleleo --lang en xray config apply --file <candidate.json> --json` |
-| Compile an overlay edited on disk | `idleleo --lang en xray config apply --from-overlay --json` |
-| Accept current config after a manual edit | `idleleo --lang en xray config rebaseline --accept --reason "<why>" --json` |
+| Apply overlay (commit, requires `--yes`; missing exits 2 with zero writes) | `idleleo --lang en xray config apply --file <candidate.json> --yes --json` |
+| Compile an overlay edited on disk (requires `--yes`) | `idleleo --lang en xray config apply --from-overlay --yes --json` |
+| Accept current config after a manual edit (`--accept --yes` both required) | `idleleo --lang en xray config rebaseline --accept --yes --reason "<why>" --json` |
 
 ## Traffic Blocking (xray block)
 

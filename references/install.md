@@ -76,6 +76,13 @@ channel is published), or the user already placed a binary on the server, do
 overlay contract: stop the install flow, tell the user an upgrade is required, and
 do not continue with `references/overlay-cookbook.md`.
 
+Overlay support scope: reading top-level `exitCodes`, `config.*` and
+`commands[].flags[].name/type` from a successful `capabilities --json` confirms the
+binary speaks the current contract. The overlay itself is only supported on managed
+Xray configs; `relay` and `tls-direct` installations are rejected with exit 12 and
+zero disk writes. `validate` requires a regular Xray binary and fails closed with
+exit 8 (`checkedWith=unavailable`, `errors[].code=xray-binary-missing`) without one.
+
 ## 3. Dependencies
 
 ```bash

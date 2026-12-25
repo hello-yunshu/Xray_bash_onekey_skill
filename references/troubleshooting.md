@@ -48,7 +48,12 @@ Exit codes and their meaning are listed in `references/exit-codes.md`.
 ### Exit 7 / `drift` contains `runtime-config-sha-mismatch`
 **Symptom:** `status --json` reports drift; mutating commands exit 7.
 **Cause:** `/etc/idleleo/conf/xray/config.json` was edited outside the manager (or the manager was interrupted).
-**Fix:** explain the change and the risk. With explicit user approval run `idleleo --lang en xray config rebaseline --accept --reason "<why>" --json`. If the user wants the old behavior back, restore from a backup (`backup restore --dry-run --json` first). Never edit the config to match the sha.
+**Fix:** explain the change and the risk. With explicit user approval run `idleleo --lang en xray config rebaseline --accept --yes --reason "<why>" --json` (`--accept` and `--yes` are both mandatory; a pending transaction journal makes it exit 7). If the user wants the old behavior back, restore from a backup (`backup restore --dry-run --json` first). Never edit the config to match the sha.
+
+### Exit 2 with `config ownership is manual`
+**Symptom:** any command that rewrites `config.json` (config apply/edit, block apply/off, user add/remove/uuid/email, api enable, stats enable/disable/repair-listen/cleanup-legacy, etc.) exits 2 with `config ownership is manual`; files are unchanged.
+**Cause:** metadata declares `ownership=manual` — the operator owns `config.json`.
+**Fix:** read-only commands and `--dry-run` remain available. Only after explicit user approval run `idleleo --lang en xray config rebaseline --accept --yes --reason "<why>" --json` to return to `managed`; otherwise the user maintains `config.json` manually and managed write commands stay blocked.
 
 ### `managedDiff` non-empty after rebaseline
 **Symptom:** rebaseline report lists managed paths.
@@ -58,11 +63,11 @@ Exit codes and their meaning are listed in `references/exit-codes.md`.
 ### Overlay pending compile
 **Symptom:** `status --json` shows `overlay.pending: true` (warning `overlay-pending-compile`).
 **Cause:** `overlay.json` was written directly without compiling.
-**Fix:** validate then compile with `idleleo --lang en xray config apply --from-overlay --json` after user confirmation.
+**Fix:** validate then compile with `idleleo --lang en xray config apply --from-overlay --yes --json` after user confirmation (non-dry-run apply requires `--yes`; missing `--yes` exits 2 with zero writes).
 
 ### Overlay invalid
 **Symptom:** warning `overlay-invalid`, or `xray config validate` exits 2.
-**Fix:** read `errors[].path` from the validate JSON, fix the candidate overlay, re-run validate. If the on-disk overlay is broken, restore it from the latest backup directory (`backupDir` from the last apply) or from `backup restore`.
+**Fix:** `overlay show --json` still exits 0 on a corrupt `overlay.json` and returns valid JSON with `present=true`, `pending=true`, no raw `overlay` body and `warnings` containing `overlay-invalid` (so it is safe to parse). Read `errors[].path` from the validate JSON, fix the candidate overlay, re-run validate. If the on-disk overlay is broken, restore it from the latest backup directory (`backupDir` from the last apply) or from `backup restore`.
 
 ---
 
@@ -71,14 +76,20 @@ Exit codes and their meaning are listed in `references/exit-codes.md`.
 ### Validate exits 2 (`reserved-port`, `tag-collision`, `forbidden-key`)
 **Fix:** read `errors[].path` and `errors[].code` in the JSON; change the tag/port/key. Reserved outbound tags: `direct`, `blocked`. Reserved ports include 9403, 9404, 9443, 9444 and the managed inbound ports. Forbidden top-level keys: `api`, `stats`, `transport`.
 
-### Validate/apply exits 8 (`xray -test` failed)
-**Fix:** the compiled config is syntactically or semantically invalid for this Xray version — read the validation output in the JSON/stderr; simplify the overlay (smallest change first). Disk state is unchanged.
+### Validate/apply exits 8 (`xray -test` failed or Xray binary missing)
+**Fix:** the compiled config is syntactically or semantically invalid for this Xray version — read the validation output in the JSON/stderr; simplify the overlay (smallest change first). If `validate` reports `valid=false`, `checkedWith=unavailable` and `errors[].code=xray-binary-missing`, the Xray binary is absent or not a regular executable: install/repair the Xray core first. Disk state is unchanged.
+
+### Exit 12 (overlay unsupported on this installation mode)
+**Symptom:** `validate`/`diff`/`apply`/`rebaseline` exits 12 and the error says overlay is not supported for `relay` or `tls-direct`.
+**Cause:** this installation is a relay (Nginx relay stream) or TLS-direct (no Nginx front) deployment; the overlay contract is not implemented for those modes.
+**Fix:** stop and explain the limitation. Zero disk writes occurred; do not hand-edit `config.json` as a workaround. Managed commands outside overlay still work.
 
 ### Apply exits 9 (service failed)
-**Fix:** the manager restores the previous config and restarts it. Check `failurePoint` and `idleleo --lang en xray logs show --lines 200 --json`; verify `idleleo --lang en status --json` is clean before another attempt. Common causes: port conflict, bad TLS file path, Xray binary missing.
+**Fix:** the manager restores the previous config and restarts it when rollback succeeds. Check `failurePoint` and `idleleo --lang en xray logs show --lines 200 --json`; verify `idleleo --lang en status --json` is clean before another attempt. Common causes: port conflict, bad TLS file path, Xray binary missing.
 
-### Apply exits 10 (rollback failed)
-**Fix:** stop all writes. Run `idleleo --lang en backup recover --json`; if it still fails, report the journal state and ask the user before touching anything.
+### Apply exits 10 (rollback or journal recovery failed)
+**Symptom:** a failed `xray config apply` or `xray config edit` could not be rolled back, or `apply --yes` could not converge a pending change journal before writing.
+**Fix:** stop all writes and report `failurePoint`. For a failed **config edit/apply rollback**, do **not** run `backup recover`: keep `backupDir`, note that the previous `manifest.json` is preserved byte-for-byte alongside `apply.json` (with `rollbackTip`), and restore manually with the user. Only pending transaction/deployment journals are a recovery-journal case; inspect the journal state before retrying, and if it still fails ask the user before touching anything. An apply that fails before writing because the pending journal cannot be inspected leaves `config.json` unchanged.
 
 ### Apply exits 7 (locked)
 **Fix:** another update/apply is running (or a lock file is stale). Wait and retry; if the lock persists, run `idleleo --lang en repair --dry-run --json` and report before any fix.
@@ -114,5 +125,5 @@ idleleo --lang en backup restore --dry-run --json
 ```
 
 - Always show the dry-run result to the user before `backup restore --yes`.
-- `backup recover --json` replays or rolls back an interrupted deployment journal.
+- `backup recover --json` replays or rolls back an interrupted deployment journal; do not use it for a failed `xray config edit`/`apply` rollback — those restore manually from `backupDir`.
 - `repair --dry-run --json` previews lock/state repair; do not run repair without reporting the preview.

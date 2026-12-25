@@ -1,14 +1,39 @@
 {
-  "binary": "idleleo",
+  "schemaVersion": 1,
+  "generatedFrom": {
+    "repo": "hello-yunshu/Xray_bash_onekey",
+    "commit": "6f9fe8590b5f37f00e8035c0d3ecf0117da46231",
+    "date": "2026-12-25",
+    "version": "v0.0.0-20261225153450-6f9fe8590b5f"
+  },
+  "binary": {
+    "name": "idleleo",
+    "version": "v0.0.0-20261225153450-6f9fe8590b5f"
+  },
   "commands": [
     {
       "path": "backup create",
       "flags": [
-        "--container",
-        "--help",
-        "--include-geodata",
-        "--json",
-        "--out VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "include-geodata",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "out",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -17,11 +42,22 @@
     {
       "path": "backup recover",
       "flags": [
-        "--container",
-        "--dry-run",
-        "--help",
-        "--json",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -30,14 +66,38 @@
     {
       "path": "backup restore",
       "flags": [
-        "--allow-cross-arch",
-        "--archive VALUE",
-        "--container",
-        "--dry-run",
-        "--help",
-        "--json",
-        "--no-pre-backup",
-        "--yes"
+        {
+          "name": "allow-cross-arch",
+          "type": "bool"
+        },
+        {
+          "name": "archive",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "no-pre-backup",
+          "type": "bool"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -46,9 +106,18 @@
     {
       "path": "backup verify",
       "flags": [
-        "--archive VALUE",
-        "--help",
-        "--json"
+        {
+          "name": "archive",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -57,11 +126,26 @@
     {
       "path": "bridge activate",
       "flags": [
-        "--container",
-        "--crontab VALUE",
-        "--fault VALUE",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "crontab",
+          "type": "value"
+        },
+        {
+          "name": "fault",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -70,9 +154,18 @@
     {
       "path": "bridge audit",
       "flags": [
-        "--help",
-        "--json",
-        "--summary"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "summary",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -81,10 +174,22 @@
     {
       "path": "bridge deactivate",
       "flags": [
-        "--container",
-        "--export VALUE",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "export",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -93,14 +198,38 @@
     {
       "path": "bridge prepare",
       "flags": [
-        "--acknowledge-custom",
-        "--candidate VALUE",
-        "--candidate-manifest VALUE",
-        "--container",
-        "--fault VALUE",
-        "--help",
-        "--json",
-        "--recovery VALUE"
+        {
+          "name": "acknowledge-custom",
+          "type": "bool"
+        },
+        {
+          "name": "candidate",
+          "type": "value"
+        },
+        {
+          "name": "candidate-manifest",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "fault",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "recovery",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -109,9 +238,18 @@
     {
       "path": "bridge recover",
       "flags": [
-        "--container",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -120,8 +258,14 @@
     {
       "path": "bridge status",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -130,11 +274,26 @@
     {
       "path": "bridge validate",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--nginx VALUE",
-        "--xray VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "nginx",
+          "type": "value"
+        },
+        {
+          "name": "xray",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -143,8 +302,14 @@
     {
       "path": "capabilities",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -153,9 +318,18 @@
     {
       "path": "change recover",
       "flags": [
-        "--container",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -164,16 +338,46 @@
     {
       "path": "change set-inbound-port",
       "flags": [
-        "--container",
-        "--fault VALUE",
-        "--help",
-        "--inbound VALUE",
-        "--json",
-        "--path VALUE",
-        "--port VALUE",
-        "--sandbox VALUE",
-        "--service VALUE",
-        "--validator VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "fault",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "inbound",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "port",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -182,9 +386,18 @@
     {
       "path": "config inspect",
       "flags": [
-        "--help",
-        "--json",
-        "--path VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -193,9 +406,18 @@
     {
       "path": "container down",
       "flags": [
-        "--container",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -204,8 +426,14 @@
     {
       "path": "container status",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -214,9 +442,18 @@
     {
       "path": "container supervise",
       "flags": [
-        "--container",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -225,10 +462,22 @@
     {
       "path": "container up",
       "flags": [
-        "--container",
-        "--dry-run",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -237,8 +486,14 @@
     {
       "path": "deps check",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -247,10 +502,22 @@
     {
       "path": "deps install",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--yes"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -259,12 +526,30 @@
     {
       "path": "doctor",
       "flags": [
-        "--client-probe",
-        "--deep",
-        "--help",
-        "--json",
-        "--probe-expect VALUE",
-        "--probe-url VALUE"
+        {
+          "name": "client-probe",
+          "type": "bool"
+        },
+        {
+          "name": "deep",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "probe-expect",
+          "type": "value"
+        },
+        {
+          "name": "probe-url",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -273,9 +558,18 @@
     {
       "path": "fail2ban banned",
       "flags": [
-        "--help",
-        "--jail VALUE",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "jail",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -284,12 +578,30 @@
     {
       "path": "fail2ban install",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--no-install-package",
-        "--no-nginx-no-host",
-        "--no-nginx-tls-error"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "no-install-package",
+          "type": "bool"
+        },
+        {
+          "name": "no-nginx-no-host",
+          "type": "bool"
+        },
+        {
+          "name": "no-nginx-tls-error",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -298,10 +610,22 @@
     {
       "path": "fail2ban jail disable",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--name VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "name",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -310,10 +634,22 @@
     {
       "path": "fail2ban jail enable",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--name VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "name",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -322,8 +658,14 @@
     {
       "path": "fail2ban status",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -332,11 +674,26 @@
     {
       "path": "fail2ban trust add",
       "flags": [
-        "--container",
-        "--help",
-        "--ip VALUE",
-        "--jail VALUE",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "ip",
+          "type": "value"
+        },
+        {
+          "name": "jail",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -345,11 +702,26 @@
     {
       "path": "fail2ban trust del",
       "flags": [
-        "--container",
-        "--help",
-        "--ip VALUE",
-        "--jail VALUE",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "ip",
+          "type": "value"
+        },
+        {
+          "name": "jail",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -358,10 +730,22 @@
     {
       "path": "fail2ban unban",
       "flags": [
-        "--help",
-        "--ip VALUE",
-        "--jail VALUE",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "ip",
+          "type": "value"
+        },
+        {
+          "name": "jail",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -370,10 +754,22 @@
     {
       "path": "fail2ban uninstall",
       "flags": [
-        "--container",
-        "--force",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "force",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -383,14 +779,20 @@
       "path": "help",
       "flags": [],
       "mutating": false,
-      "supportsJson": true,
+      "supportsJson": false,
       "supportsDryRun": false
     },
     {
       "path": "language",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -399,10 +801,22 @@
     {
       "path": "language set",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--locale VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "locale",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -411,8 +825,14 @@
     {
       "path": "language show",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -421,9 +841,18 @@
     {
       "path": "metadata export",
       "flags": [
-        "--help",
-        "--json",
-        "--out VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "out",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -432,10 +861,22 @@
     {
       "path": "metadata import",
       "flags": [
-        "--container",
-        "--from VALUE",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "from",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -444,13 +885,34 @@
     {
       "path": "net dns",
       "flags": [
-        "--domain VALUE",
-        "--help",
-        "--json",
-        "--policy VALUE",
-        "--resolver VALUE",
-        "--server-ipv4 VALUE",
-        "--server-ipv6 VALUE"
+        {
+          "name": "domain",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "policy",
+          "type": "value"
+        },
+        {
+          "name": "resolver",
+          "type": "value"
+        },
+        {
+          "name": "server-ipv4",
+          "type": "value"
+        },
+        {
+          "name": "server-ipv6",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -459,13 +921,34 @@
     {
       "path": "net firewall apply",
       "flags": [
-        "--container",
-        "--dry-run",
-        "--family VALUE",
-        "--help",
-        "--json",
-        "--tcp VALUE",
-        "--udp VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "family",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "tcp",
+          "type": "value"
+        },
+        {
+          "name": "udp",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -474,10 +957,22 @@
     {
       "path": "net firewall revert",
       "flags": [
-        "--container",
-        "--dry-run",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -486,8 +981,14 @@
     {
       "path": "net firewall status",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -496,9 +997,18 @@
     {
       "path": "net listeners",
       "flags": [
-        "--help",
-        "--json",
-        "--port VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "port",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -507,10 +1017,22 @@
     {
       "path": "net overlap",
       "flags": [
-        "--help",
-        "--json",
-        "--left VALUE",
-        "--right VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "left",
+          "type": "value"
+        },
+        {
+          "name": "right",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -519,8 +1041,14 @@
     {
       "path": "net public",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -529,8 +1057,14 @@
     {
       "path": "net runtime",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -539,8 +1073,14 @@
     {
       "path": "ops summary",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -549,8 +1089,14 @@
     {
       "path": "ops system",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -559,9 +1105,18 @@
     {
       "path": "recover",
       "flags": [
-        "--container",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -570,11 +1125,26 @@
     {
       "path": "repair",
       "flags": [
-        "--container",
-        "--dry-run",
-        "--fix-lock",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "fix-lock",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -583,9 +1153,18 @@
     {
       "path": "rill auto confirm",
       "flags": [
-        "--container",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -594,9 +1173,18 @@
     {
       "path": "rill auto revoke",
       "flags": [
-        "--container",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -605,8 +1193,14 @@
     {
       "path": "rill auto status",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -615,13 +1209,34 @@
     {
       "path": "rill candidate-failure",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--reason VALUE",
-        "--root VALUE",
-        "--sandbox VALUE",
-        "--stage VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "reason",
+          "type": "value"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "stage",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -630,11 +1245,26 @@
     {
       "path": "rill candidate-guard",
       "flags": [
-        "--file VALUE",
-        "--help",
-        "--json",
-        "--root VALUE",
-        "--sandbox VALUE"
+        {
+          "name": "file",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -643,9 +1273,18 @@
     {
       "path": "rill diagnose",
       "flags": [
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -654,13 +1293,34 @@
     {
       "path": "rill download-candidate",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--root VALUE",
-        "--sandbox VALUE",
-        "--sha256 VALUE",
-        "--url VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "sha256",
+          "type": "value"
+        },
+        {
+          "name": "url",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -669,10 +1329,22 @@
     {
       "path": "rill fuse-ack",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -681,10 +1353,22 @@
     {
       "path": "rill host-health",
       "flags": [
-        "--help",
-        "--json",
-        "--root VALUE",
-        "--sandbox VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -693,19 +1377,58 @@
     {
       "path": "rill install",
       "flags": [
-        "--bundle VALUE",
-        "--bundle-sha256 VALUE",
-        "--container",
-        "--help",
-        "--helper VALUE",
-        "--helper-sha256 VALUE",
-        "--json",
-        "--pin VALUE",
-        "--release-base-url VALUE",
-        "--release-version VALUE",
-        "--sandbox VALUE",
-        "--upgrade",
-        "--yes"
+        {
+          "name": "bundle",
+          "type": "value"
+        },
+        {
+          "name": "bundle-sha256",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "helper",
+          "type": "value"
+        },
+        {
+          "name": "helper-sha256",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "pin",
+          "type": "value"
+        },
+        {
+          "name": "release-base-url",
+          "type": "value"
+        },
+        {
+          "name": "release-version",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "upgrade",
+          "type": "bool"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -714,10 +1437,22 @@
     {
       "path": "rill mode",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -726,10 +1461,22 @@
     {
       "path": "rill post-verify",
       "flags": [
-        "--help",
-        "--json",
-        "--root VALUE",
-        "--sandbox VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -738,14 +1485,38 @@
     {
       "path": "rill reconcile",
       "flags": [
-        "--candidate VALUE",
-        "--channel VALUE",
-        "--container",
-        "--help",
-        "--installed VALUE",
-        "--json",
-        "--root VALUE",
-        "--sandbox VALUE"
+        {
+          "name": "candidate",
+          "type": "value"
+        },
+        {
+          "name": "channel",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "installed",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -754,13 +1525,34 @@
     {
       "path": "rill reconfigure",
       "flags": [
-        "--action VALUE",
-        "--container",
-        "--force",
-        "--help",
-        "--json",
-        "--root VALUE",
-        "--sandbox VALUE"
+        {
+          "name": "action",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "force",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -769,13 +1561,34 @@
     {
       "path": "rill refresh-main",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--main VALUE",
-        "--root VALUE",
-        "--sandbox VALUE",
-        "--src VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "main",
+          "type": "value"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "src",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -784,11 +1597,26 @@
     {
       "path": "rill reload-manager",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--root VALUE",
-        "--sandbox VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -797,13 +1625,34 @@
     {
       "path": "rill replace-candidate",
       "flags": [
-        "--candidate VALUE",
-        "--container",
-        "--help",
-        "--json",
-        "--main VALUE",
-        "--root VALUE",
-        "--sandbox VALUE"
+        {
+          "name": "candidate",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "main",
+          "type": "value"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -812,9 +1661,18 @@
     {
       "path": "rill rillml",
       "flags": [
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -823,10 +1681,22 @@
     {
       "path": "rill route-stage",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -835,10 +1705,22 @@
     {
       "path": "rill self-check",
       "flags": [
-        "--help",
-        "--json",
-        "--root VALUE",
-        "--sandbox VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -847,9 +1729,18 @@
     {
       "path": "rill status",
       "flags": [
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -858,12 +1749,30 @@
     {
       "path": "rill sync-helpers",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--root VALUE",
-        "--sandbox VALUE",
-        "--src VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "src",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -872,9 +1781,18 @@
     {
       "path": "rill timeline",
       "flags": [
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -883,13 +1801,34 @@
     {
       "path": "rill uninstall",
       "flags": [
-        "--abort",
-        "--container",
-        "--help",
-        "--json",
-        "--purge",
-        "--sandbox VALUE",
-        "--yes"
+        {
+          "name": "abort",
+          "type": "bool"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "purge",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -898,13 +1837,34 @@
     {
       "path": "rill units",
       "flags": [
-        "--action VALUE",
-        "--container",
-        "--help",
-        "--json",
-        "--payload VALUE",
-        "--root VALUE",
-        "--sandbox VALUE"
+        {
+          "name": "action",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "payload",
+          "type": "value"
+        },
+        {
+          "name": "root",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -913,9 +1873,18 @@
     {
       "path": "rill verify",
       "flags": [
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -924,9 +1893,18 @@
     {
       "path": "rill verify-static",
       "flags": [
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -935,10 +1913,22 @@
     {
       "path": "schedule alert",
       "flags": [
-        "--detail VALUE",
-        "--help",
-        "--job VALUE",
-        "--json"
+        {
+          "name": "detail",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "job",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -947,8 +1937,14 @@
     {
       "path": "schedule cert-assert",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -957,20 +1953,62 @@
     {
       "path": "schedule install",
       "flags": [
-        "--acme-directory VALUE",
-        "--acme-email VALUE",
-        "--acme-production",
-        "--alert-webhook VALUE",
-        "--auto-update",
-        "--cert-domain VALUE",
-        "--cert-key-out VALUE",
-        "--cert-out VALUE",
-        "--cert-webroot VALUE",
-        "--container",
-        "--geodata-url VALUE",
-        "--help",
-        "--interval VALUE",
-        "--json"
+        {
+          "name": "acme-directory",
+          "type": "value"
+        },
+        {
+          "name": "acme-email",
+          "type": "value"
+        },
+        {
+          "name": "acme-production",
+          "type": "bool"
+        },
+        {
+          "name": "alert-webhook",
+          "type": "value"
+        },
+        {
+          "name": "auto-update",
+          "type": "bool"
+        },
+        {
+          "name": "cert-domain",
+          "type": "value"
+        },
+        {
+          "name": "cert-key-out",
+          "type": "value"
+        },
+        {
+          "name": "cert-out",
+          "type": "value"
+        },
+        {
+          "name": "cert-webroot",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "geodata-url",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "interval",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -979,9 +2017,18 @@
     {
       "path": "schedule remove",
       "flags": [
-        "--container",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -990,10 +2037,22 @@
     {
       "path": "schedule run",
       "flags": [
-        "--help",
-        "--job VALUE",
-        "--jobs VALUE",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "job",
+          "type": "value"
+        },
+        {
+          "name": "jobs",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1002,8 +2061,14 @@
     {
       "path": "schedule status",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1012,10 +2077,22 @@
     {
       "path": "service disable",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--unit VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "unit",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1024,10 +2101,22 @@
     {
       "path": "service enable",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--unit VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "unit",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1036,10 +2125,22 @@
     {
       "path": "service logs",
       "flags": [
-        "--help",
-        "--json",
-        "--lines VALUE",
-        "--unit VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "lines",
+          "type": "value"
+        },
+        {
+          "name": "unit",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1048,10 +2149,22 @@
     {
       "path": "service reload",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--unit VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "unit",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1060,10 +2173,22 @@
     {
       "path": "service restart",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--unit VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "unit",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1072,10 +2197,22 @@
     {
       "path": "service start",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--unit VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "unit",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1084,9 +2221,18 @@
     {
       "path": "service status",
       "flags": [
-        "--help",
-        "--json",
-        "--unit VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "unit",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1095,10 +2241,22 @@
     {
       "path": "service stop",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--unit VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "unit",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1107,9 +2265,18 @@
     {
       "path": "show",
       "flags": [
-        "--help",
-        "--json",
-        "--path VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1118,12 +2285,30 @@
     {
       "path": "speedtest",
       "flags": [
-        "--bytes VALUE",
-        "--help",
-        "--json",
-        "--samples VALUE",
-        "--server VALUE",
-        "--timeout VALUE"
+        {
+          "name": "bytes",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "samples",
+          "type": "value"
+        },
+        {
+          "name": "server",
+          "type": "value"
+        },
+        {
+          "name": "timeout",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1132,22 +2317,70 @@
     {
       "path": "stats",
       "flags": [
-        "--container",
-        "--help",
-        "--interval VALUE",
-        "--json",
-        "--listen VALUE",
-        "--managed-systemd",
-        "--path VALUE",
-        "--pattern VALUE",
-        "--reset",
-        "--samples VALUE",
-        "--sandbox VALUE",
-        "--service VALUE",
-        "--timeout VALUE",
-        "--validator VALUE",
-        "--watch",
-        "--yes"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "interval",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "listen",
+          "type": "value"
+        },
+        {
+          "name": "managed-systemd",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "pattern",
+          "type": "value"
+        },
+        {
+          "name": "reset",
+          "type": "bool"
+        },
+        {
+          "name": "samples",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "timeout",
+          "type": "value"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        },
+        {
+          "name": "watch",
+          "type": "bool"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1156,13 +2389,34 @@
     {
       "path": "stats disable",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--managed-systemd",
-        "--sandbox VALUE",
-        "--service VALUE",
-        "--validator VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "managed-systemd",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1171,13 +2425,34 @@
     {
       "path": "stats enable",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--managed-systemd",
-        "--sandbox VALUE",
-        "--service VALUE",
-        "--validator VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "managed-systemd",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1186,13 +2461,34 @@
     {
       "path": "stats repair-listen",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--listen VALUE",
-        "--sandbox VALUE",
-        "--service VALUE",
-        "--validator VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "listen",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1201,15 +2497,42 @@
     {
       "path": "stats reset",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--path VALUE",
-        "--pattern VALUE",
-        "--sandbox VALUE",
-        "--service VALUE",
-        "--validator VALUE",
-        "--yes"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "pattern",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1218,8 +2541,14 @@
     {
       "path": "status",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1228,10 +2557,22 @@
     {
       "path": "tcp apply",
       "flags": [
-        "--confirm",
-        "--help",
-        "--json",
-        "--profile VALUE"
+        {
+          "name": "confirm",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "profile",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1240,9 +2581,18 @@
     {
       "path": "tcp base",
       "flags": [
-        "--container",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1251,9 +2601,18 @@
     {
       "path": "tcp plan",
       "flags": [
-        "--help",
-        "--json",
-        "--profile VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "profile",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1262,8 +2621,14 @@
     {
       "path": "tcp rollback",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1272,8 +2637,14 @@
     {
       "path": "tcp status",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1282,11 +2653,26 @@
     {
       "path": "uninstall",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--keep-nginx-conf",
-        "--purge"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "keep-nginx-conf",
+          "type": "bool"
+        },
+        {
+          "name": "purge",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1295,13 +2681,34 @@
     {
       "path": "update apply",
       "flags": [
-        "--allow-major",
-        "--container",
-        "--help",
-        "--json",
-        "--manifest-url VALUE",
-        "--script",
-        "--yes"
+        {
+          "name": "allow-major",
+          "type": "bool"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "manifest-url",
+          "type": "value"
+        },
+        {
+          "name": "script",
+          "type": "bool"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1310,9 +2717,18 @@
     {
       "path": "update check",
       "flags": [
-        "--help",
-        "--json",
-        "--manifest-url VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "manifest-url",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1321,11 +2737,26 @@
     {
       "path": "update component",
       "flags": [
-        "--component VALUE",
-        "--container",
-        "--help",
-        "--json",
-        "--manifest-url VALUE"
+        {
+          "name": "component",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "manifest-url",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1334,11 +2765,26 @@
     {
       "path": "update configure",
       "flags": [
-        "--container",
-        "--help",
-        "--install-path VALUE",
-        "--json",
-        "--manifest-url VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "install-path",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "manifest-url",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1347,14 +2793,34 @@
     {
       "path": "update nginx",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--json",
-        "--manifest VALUE",
-        "--no-restart",
-        "--tested-manifest-url VALUE",
-        "--tested-version VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "manifest",
+          "type": "value"
+        },
+        {
+          "name": "no-restart",
+          "type": "bool"
+        },
+        {
+          "name": "tested-manifest-url",
+          "type": "value"
+        },
+        {
+          "name": "tested-version",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1363,10 +2829,22 @@
     {
       "path": "update preflight",
       "flags": [
-        "--component VALUE",
-        "--help",
-        "--json",
-        "--manifest VALUE"
+        {
+          "name": "component",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "manifest",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1375,8 +2853,14 @@
     {
       "path": "update status",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1385,12 +2869,26 @@
     {
       "path": "update xray",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--json",
-        "--manifest VALUE",
-        "--no-restart"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "manifest",
+          "type": "value"
+        },
+        {
+          "name": "no-restart",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1400,23 +2898,56 @@
       "path": "version",
       "flags": [],
       "mutating": false,
-      "supportsJson": true,
+      "supportsJson": false,
       "supportsDryRun": false
     },
     {
       "path": "xray api enable",
       "flags": [
-        "--api-port VALUE",
-        "--api-server VALUE",
-        "--container",
-        "--fault VALUE",
-        "--help",
-        "--json",
-        "--path VALUE",
-        "--sandbox VALUE",
-        "--service VALUE",
-        "--validator VALUE",
-        "--xray VALUE"
+        {
+          "name": "api-port",
+          "type": "value"
+        },
+        {
+          "name": "api-server",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "fault",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        },
+        {
+          "name": "xray",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1425,12 +2956,30 @@
     {
       "path": "xray api status",
       "flags": [
-        "--api-server VALUE",
-        "--help",
-        "--json",
-        "--path VALUE",
-        "--sandbox VALUE",
-        "--xray VALUE"
+        {
+          "name": "api-server",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "xray",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1439,14 +2988,38 @@
     {
       "path": "xray balance add",
       "flags": [
-        "--container",
-        "--help",
-        "--host VALUE",
-        "--json",
-        "--port VALUE",
-        "--probe",
-        "--upstream VALUE",
-        "--weight VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "host",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "port",
+          "type": "value"
+        },
+        {
+          "name": "probe",
+          "type": "bool"
+        },
+        {
+          "name": "upstream",
+          "type": "value"
+        },
+        {
+          "name": "weight",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1455,9 +3028,18 @@
     {
       "path": "xray balance list",
       "flags": [
-        "--help",
-        "--json",
-        "--upstream VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "upstream",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1466,12 +3048,30 @@
     {
       "path": "xray balance remove",
       "flags": [
-        "--container",
-        "--help",
-        "--host VALUE",
-        "--json",
-        "--port VALUE",
-        "--upstream VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "host",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "port",
+          "type": "value"
+        },
+        {
+          "name": "upstream",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1480,17 +3080,50 @@
     {
       "path": "xray block",
       "flags": [
-        "--container",
-        "--dry-run",
-        "--geodata-url VALUE",
-        "--help",
-        "--json",
-        "--kind VALUE",
-        "--no-probe",
-        "--no-restart",
-        "--path VALUE",
-        "--value VALUE",
-        "--yes"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "geodata-url",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "kind",
+          "type": "value"
+        },
+        {
+          "name": "no-probe",
+          "type": "bool"
+        },
+        {
+          "name": "no-restart",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "value",
+          "type": "value"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1499,12 +3132,30 @@
     {
       "path": "xray block ads",
       "flags": [
-        "--container",
-        "--disable",
-        "--enable",
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "disable",
+          "type": "bool"
+        },
+        {
+          "name": "enable",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1513,17 +3164,50 @@
     {
       "path": "xray block apply",
       "flags": [
-        "--container",
-        "--dry-run",
-        "--geodata-url VALUE",
-        "--help",
-        "--json",
-        "--kind VALUE",
-        "--no-probe",
-        "--no-restart",
-        "--path VALUE",
-        "--value VALUE",
-        "--yes"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "geodata-url",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "kind",
+          "type": "value"
+        },
+        {
+          "name": "no-probe",
+          "type": "bool"
+        },
+        {
+          "name": "no-restart",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "value",
+          "type": "value"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1532,12 +3216,30 @@
     {
       "path": "xray block bittorrent",
       "flags": [
-        "--container",
-        "--disable",
-        "--enable",
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "disable",
+          "type": "bool"
+        },
+        {
+          "name": "enable",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1546,10 +3248,22 @@
     {
       "path": "xray block country",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--path VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1558,12 +3272,30 @@
     {
       "path": "xray block custom",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--kind VALUE",
-        "--path VALUE",
-        "--value VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "kind",
+          "type": "value"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "value",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1572,17 +3304,50 @@
     {
       "path": "xray block off",
       "flags": [
-        "--container",
-        "--dry-run",
-        "--geodata-url VALUE",
-        "--help",
-        "--json",
-        "--kind VALUE",
-        "--no-probe",
-        "--no-restart",
-        "--path VALUE",
-        "--value VALUE",
-        "--yes"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "geodata-url",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "kind",
+          "type": "value"
+        },
+        {
+          "name": "no-probe",
+          "type": "bool"
+        },
+        {
+          "name": "no-restart",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "value",
+          "type": "value"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1591,12 +3356,30 @@
     {
       "path": "xray block private-ip",
       "flags": [
-        "--container",
-        "--disable",
-        "--enable",
-        "--help",
-        "--json",
-        "--sandbox VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "disable",
+          "type": "bool"
+        },
+        {
+          "name": "enable",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1605,8 +3388,14 @@
     {
       "path": "xray block status",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1615,13 +3404,34 @@
     {
       "path": "xray cert auto-update",
       "flags": [
-        "--cert-out VALUE",
-        "--container",
-        "--domain VALUE",
-        "--help",
-        "--json",
-        "--key-out VALUE",
-        "--webroot VALUE"
+        {
+          "name": "cert-out",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "domain",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "key-out",
+          "type": "value"
+        },
+        {
+          "name": "webroot",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1630,13 +3440,34 @@
     {
       "path": "xray cert clear",
       "flags": [
-        "--container",
-        "--dry-run",
-        "--expected-plan-sha256 VALUE",
-        "--help",
-        "--include-plan-sha256",
-        "--json",
-        "--yes"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "expected-plan-sha256",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "include-plan-sha256",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1645,42 +3476,150 @@
     {
       "path": "xray cert issue",
       "flags": [
-        "--account-dir VALUE",
-        "--account-key VALUE",
-        "--ca-cert VALUE",
-        "--cert-group VALUE",
-        "--cert-out VALUE",
-        "--challenge VALUE",
-        "--directory VALUE",
-        "--dns-hook VALUE",
-        "--dns-nameserver VALUE",
-        "--dns-polling-interval VALUE",
-        "--dns-propagation-timeout VALUE",
-        "--dns-provider VALUE",
-        "--dns-resolver VALUE",
-        "--dns-skip-propagation-check",
-        "--dns-tsig-algorithm VALUE",
-        "--dns-tsig-key VALUE",
-        "--dns-tsig-secret VALUE",
-        "--dns-zone VALUE",
-        "--domain VALUE",
-        "--eab-hmac VALUE",
-        "--eab-kid VALUE",
-        "--email VALUE",
-        "--force",
-        "--help",
-        "--insecure-skip-verify",
-        "--json",
-        "--key-out VALUE",
-        "--legacy-acme-sh",
-        "--no-staging-check",
-        "--production",
-        "--reload-command VALUE",
-        "--renew-before VALUE",
-        "--standalone",
-        "--state VALUE",
-        "--takeover",
-        "--webroot VALUE"
+        {
+          "name": "account-dir",
+          "type": "value"
+        },
+        {
+          "name": "account-key",
+          "type": "value"
+        },
+        {
+          "name": "ca-cert",
+          "type": "value"
+        },
+        {
+          "name": "cert-group",
+          "type": "value"
+        },
+        {
+          "name": "cert-out",
+          "type": "value"
+        },
+        {
+          "name": "challenge",
+          "type": "value"
+        },
+        {
+          "name": "directory",
+          "type": "value"
+        },
+        {
+          "name": "dns-hook",
+          "type": "value"
+        },
+        {
+          "name": "dns-nameserver",
+          "type": "value"
+        },
+        {
+          "name": "dns-polling-interval",
+          "type": "value"
+        },
+        {
+          "name": "dns-propagation-timeout",
+          "type": "value"
+        },
+        {
+          "name": "dns-provider",
+          "type": "value"
+        },
+        {
+          "name": "dns-resolver",
+          "type": "value"
+        },
+        {
+          "name": "dns-skip-propagation-check",
+          "type": "bool"
+        },
+        {
+          "name": "dns-tsig-algorithm",
+          "type": "value"
+        },
+        {
+          "name": "dns-tsig-key",
+          "type": "value"
+        },
+        {
+          "name": "dns-tsig-secret",
+          "type": "value"
+        },
+        {
+          "name": "dns-zone",
+          "type": "value"
+        },
+        {
+          "name": "domain",
+          "type": "value"
+        },
+        {
+          "name": "eab-hmac",
+          "type": "value"
+        },
+        {
+          "name": "eab-kid",
+          "type": "value"
+        },
+        {
+          "name": "email",
+          "type": "value"
+        },
+        {
+          "name": "force",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "insecure-skip-verify",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "key-out",
+          "type": "value"
+        },
+        {
+          "name": "legacy-acme-sh",
+          "type": "bool"
+        },
+        {
+          "name": "no-staging-check",
+          "type": "bool"
+        },
+        {
+          "name": "production",
+          "type": "bool"
+        },
+        {
+          "name": "reload-command",
+          "type": "value"
+        },
+        {
+          "name": "renew-before",
+          "type": "value"
+        },
+        {
+          "name": "standalone",
+          "type": "bool"
+        },
+        {
+          "name": "state",
+          "type": "value"
+        },
+        {
+          "name": "takeover",
+          "type": "bool"
+        },
+        {
+          "name": "webroot",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1689,42 +3628,150 @@
     {
       "path": "xray cert renew",
       "flags": [
-        "--account-dir VALUE",
-        "--account-key VALUE",
-        "--ca-cert VALUE",
-        "--cert-group VALUE",
-        "--cert-out VALUE",
-        "--challenge VALUE",
-        "--directory VALUE",
-        "--dns-hook VALUE",
-        "--dns-nameserver VALUE",
-        "--dns-polling-interval VALUE",
-        "--dns-propagation-timeout VALUE",
-        "--dns-provider VALUE",
-        "--dns-resolver VALUE",
-        "--dns-skip-propagation-check",
-        "--dns-tsig-algorithm VALUE",
-        "--dns-tsig-key VALUE",
-        "--dns-tsig-secret VALUE",
-        "--dns-zone VALUE",
-        "--domain VALUE",
-        "--dry-run",
-        "--eab-hmac VALUE",
-        "--eab-kid VALUE",
-        "--email VALUE",
-        "--force",
-        "--help",
-        "--insecure-skip-verify",
-        "--json",
-        "--key-out VALUE",
-        "--legacy-acme-sh",
-        "--production",
-        "--reload-command VALUE",
-        "--renew-before VALUE",
-        "--standalone",
-        "--state VALUE",
-        "--takeover",
-        "--webroot VALUE"
+        {
+          "name": "account-dir",
+          "type": "value"
+        },
+        {
+          "name": "account-key",
+          "type": "value"
+        },
+        {
+          "name": "ca-cert",
+          "type": "value"
+        },
+        {
+          "name": "cert-group",
+          "type": "value"
+        },
+        {
+          "name": "cert-out",
+          "type": "value"
+        },
+        {
+          "name": "challenge",
+          "type": "value"
+        },
+        {
+          "name": "directory",
+          "type": "value"
+        },
+        {
+          "name": "dns-hook",
+          "type": "value"
+        },
+        {
+          "name": "dns-nameserver",
+          "type": "value"
+        },
+        {
+          "name": "dns-polling-interval",
+          "type": "value"
+        },
+        {
+          "name": "dns-propagation-timeout",
+          "type": "value"
+        },
+        {
+          "name": "dns-provider",
+          "type": "value"
+        },
+        {
+          "name": "dns-resolver",
+          "type": "value"
+        },
+        {
+          "name": "dns-skip-propagation-check",
+          "type": "bool"
+        },
+        {
+          "name": "dns-tsig-algorithm",
+          "type": "value"
+        },
+        {
+          "name": "dns-tsig-key",
+          "type": "value"
+        },
+        {
+          "name": "dns-tsig-secret",
+          "type": "value"
+        },
+        {
+          "name": "dns-zone",
+          "type": "value"
+        },
+        {
+          "name": "domain",
+          "type": "value"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "eab-hmac",
+          "type": "value"
+        },
+        {
+          "name": "eab-kid",
+          "type": "value"
+        },
+        {
+          "name": "email",
+          "type": "value"
+        },
+        {
+          "name": "force",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "insecure-skip-verify",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "key-out",
+          "type": "value"
+        },
+        {
+          "name": "legacy-acme-sh",
+          "type": "bool"
+        },
+        {
+          "name": "production",
+          "type": "bool"
+        },
+        {
+          "name": "reload-command",
+          "type": "value"
+        },
+        {
+          "name": "renew-before",
+          "type": "value"
+        },
+        {
+          "name": "standalone",
+          "type": "bool"
+        },
+        {
+          "name": "state",
+          "type": "value"
+        },
+        {
+          "name": "takeover",
+          "type": "bool"
+        },
+        {
+          "name": "webroot",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1733,36 +3780,126 @@
     {
       "path": "xray cert revoke",
       "flags": [
-        "--account-dir VALUE",
-        "--account-key VALUE",
-        "--ca-cert VALUE",
-        "--cert-group VALUE",
-        "--cert-out VALUE",
-        "--challenge VALUE",
-        "--directory VALUE",
-        "--dns-hook VALUE",
-        "--dns-nameserver VALUE",
-        "--dns-polling-interval VALUE",
-        "--dns-propagation-timeout VALUE",
-        "--dns-provider VALUE",
-        "--dns-resolver VALUE",
-        "--dns-tsig-algorithm VALUE",
-        "--dns-tsig-key VALUE",
-        "--dns-tsig-secret VALUE",
-        "--dns-zone VALUE",
-        "--domain VALUE",
-        "--eab-hmac VALUE",
-        "--eab-kid VALUE",
-        "--email VALUE",
-        "--help",
-        "--insecure-skip-verify",
-        "--json",
-        "--key-out VALUE",
-        "--production",
-        "--reload-command VALUE",
-        "--renew-before VALUE",
-        "--state VALUE",
-        "--webroot VALUE"
+        {
+          "name": "account-dir",
+          "type": "value"
+        },
+        {
+          "name": "account-key",
+          "type": "value"
+        },
+        {
+          "name": "ca-cert",
+          "type": "value"
+        },
+        {
+          "name": "cert-group",
+          "type": "value"
+        },
+        {
+          "name": "cert-out",
+          "type": "value"
+        },
+        {
+          "name": "challenge",
+          "type": "value"
+        },
+        {
+          "name": "directory",
+          "type": "value"
+        },
+        {
+          "name": "dns-hook",
+          "type": "value"
+        },
+        {
+          "name": "dns-nameserver",
+          "type": "value"
+        },
+        {
+          "name": "dns-polling-interval",
+          "type": "value"
+        },
+        {
+          "name": "dns-propagation-timeout",
+          "type": "value"
+        },
+        {
+          "name": "dns-provider",
+          "type": "value"
+        },
+        {
+          "name": "dns-resolver",
+          "type": "value"
+        },
+        {
+          "name": "dns-tsig-algorithm",
+          "type": "value"
+        },
+        {
+          "name": "dns-tsig-key",
+          "type": "value"
+        },
+        {
+          "name": "dns-tsig-secret",
+          "type": "value"
+        },
+        {
+          "name": "dns-zone",
+          "type": "value"
+        },
+        {
+          "name": "domain",
+          "type": "value"
+        },
+        {
+          "name": "eab-hmac",
+          "type": "value"
+        },
+        {
+          "name": "eab-kid",
+          "type": "value"
+        },
+        {
+          "name": "email",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "insecure-skip-verify",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "key-out",
+          "type": "value"
+        },
+        {
+          "name": "production",
+          "type": "bool"
+        },
+        {
+          "name": "reload-command",
+          "type": "value"
+        },
+        {
+          "name": "renew-before",
+          "type": "value"
+        },
+        {
+          "name": "state",
+          "type": "value"
+        },
+        {
+          "name": "webroot",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1771,10 +3908,22 @@
     {
       "path": "xray cert status",
       "flags": [
-        "--cert VALUE",
-        "--help",
-        "--json",
-        "--key VALUE"
+        {
+          "name": "cert",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "key",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1783,16 +3932,50 @@
     {
       "path": "xray config apply",
       "flags": [
-        "--allow-non-loopback",
-        "--container",
-        "--dry-run",
-        "--file VALUE",
-        "--from-overlay",
-        "--help",
-        "--json",
-        "--no-probe",
-        "--no-restart",
-        "--path VALUE"
+        {
+          "name": "allow-non-loopback",
+          "type": "bool"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "file",
+          "type": "value"
+        },
+        {
+          "name": "from-overlay",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "no-probe",
+          "type": "bool"
+        },
+        {
+          "name": "no-restart",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1801,11 +3984,26 @@
     {
       "path": "xray config diff",
       "flags": [
-        "--allow-non-loopback",
-        "--file VALUE",
-        "--help",
-        "--json",
-        "--path VALUE"
+        {
+          "name": "allow-non-loopback",
+          "type": "bool"
+        },
+        {
+          "name": "file",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1814,47 +4012,170 @@
     {
       "path": "xray config edit",
       "flags": [
-        "--add-transport VALUE",
-        "--allow-non-loopback",
-        "--cert VALUE",
-        "--cert-key VALUE",
-        "--confirm-reality-rotation VALUE",
-        "--container",
-        "--domain VALUE",
-        "--dry-run",
-        "--fp VALUE",
-        "--grpc-port VALUE",
-        "--grpc-service-name VALUE",
-        "--help",
-        "--host VALUE",
-        "--json",
-        "--listen VALUE",
-        "--no-freedom-allow-rule",
-        "--no-probe",
-        "--no-restart",
-        "--path VALUE",
-        "--port VALUE",
-        "--public-port VALUE",
-        "--redirect-port VALUE",
-        "--relay-listen-port VALUE",
-        "--relay-target VALUE",
-        "--rewrite-config",
-        "--rotate-reality-private-key",
-        "--server-names VALUE",
-        "--short-id VALUE",
-        "--short-id-auto",
-        "--short-id-list",
-        "--short-id-remove VALUE",
-        "--spx VALUE",
-        "--target VALUE",
-        "--transport VALUE",
-        "--uuid VALUE",
-        "--uuid5 VALUE",
-        "--ws-path VALUE",
-        "--ws-port VALUE",
-        "--xhttp-path VALUE",
-        "--xhttp-port VALUE",
-        "--yes"
+        {
+          "name": "add-transport",
+          "type": "value"
+        },
+        {
+          "name": "allow-non-loopback",
+          "type": "bool"
+        },
+        {
+          "name": "cert",
+          "type": "value"
+        },
+        {
+          "name": "cert-key",
+          "type": "value"
+        },
+        {
+          "name": "confirm-reality-rotation",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "domain",
+          "type": "value"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "fp",
+          "type": "value"
+        },
+        {
+          "name": "grpc-port",
+          "type": "value"
+        },
+        {
+          "name": "grpc-service-name",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "host",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "listen",
+          "type": "value"
+        },
+        {
+          "name": "no-freedom-allow-rule",
+          "type": "bool"
+        },
+        {
+          "name": "no-probe",
+          "type": "bool"
+        },
+        {
+          "name": "no-restart",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "port",
+          "type": "value"
+        },
+        {
+          "name": "public-port",
+          "type": "value"
+        },
+        {
+          "name": "redirect-port",
+          "type": "value"
+        },
+        {
+          "name": "relay-listen-port",
+          "type": "value"
+        },
+        {
+          "name": "relay-target",
+          "type": "value"
+        },
+        {
+          "name": "rewrite-config",
+          "type": "bool"
+        },
+        {
+          "name": "rotate-reality-private-key",
+          "type": "bool"
+        },
+        {
+          "name": "server-names",
+          "type": "value"
+        },
+        {
+          "name": "short-id",
+          "type": "value"
+        },
+        {
+          "name": "short-id-auto",
+          "type": "bool"
+        },
+        {
+          "name": "short-id-list",
+          "type": "bool"
+        },
+        {
+          "name": "short-id-remove",
+          "type": "value"
+        },
+        {
+          "name": "spx",
+          "type": "value"
+        },
+        {
+          "name": "target",
+          "type": "value"
+        },
+        {
+          "name": "transport",
+          "type": "value"
+        },
+        {
+          "name": "uuid",
+          "type": "value"
+        },
+        {
+          "name": "uuid5",
+          "type": "value"
+        },
+        {
+          "name": "ws-path",
+          "type": "value"
+        },
+        {
+          "name": "ws-port",
+          "type": "value"
+        },
+        {
+          "name": "xhttp-path",
+          "type": "value"
+        },
+        {
+          "name": "xhttp-port",
+          "type": "value"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1863,9 +4184,18 @@
     {
       "path": "xray config overlay show",
       "flags": [
-        "--help",
-        "--json",
-        "--path VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1874,13 +4204,38 @@
     {
       "path": "xray config rebaseline",
       "flags": [
-        "--accept",
-        "--container",
-        "--help",
-        "--json",
-        "--no-check",
-        "--path VALUE",
-        "--reason VALUE"
+        {
+          "name": "accept",
+          "type": "bool"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "no-check",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "reason",
+          "type": "value"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -1889,11 +4244,26 @@
     {
       "path": "xray config validate",
       "flags": [
-        "--allow-non-loopback",
-        "--file VALUE",
-        "--help",
-        "--json",
-        "--path VALUE"
+        {
+          "name": "allow-non-loopback",
+          "type": "bool"
+        },
+        {
+          "name": "file",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1902,41 +4272,146 @@
     {
       "path": "xray generate",
       "flags": [
-        "--allow-non-loopback",
-        "--backend VALUE",
-        "--cert VALUE",
-        "--cert-key VALUE",
-        "--domain VALUE",
-        "--email VALUE",
-        "--flow VALUE",
-        "--force",
-        "--fragments-out VALUE",
-        "--from-config VALUE",
-        "--grpc-port VALUE",
-        "--help",
-        "--json",
-        "--listen VALUE",
-        "--mode VALUE",
-        "--nginx-bin VALUE",
-        "--nginx-out VALUE",
-        "--out VALUE",
-        "--path VALUE",
-        "--port VALUE",
-        "--private-key VALUE",
-        "--private-key-file VALUE",
-        "--public-port VALUE",
-        "--redirect-port VALUE",
-        "--role VALUE",
-        "--server-names VALUE",
-        "--service-name VALUE",
-        "--short-id VALUE",
-        "--target VALUE",
-        "--transport VALUE",
-        "--unknown-sni-policy VALUE",
-        "--uuid VALUE",
-        "--uuid5 VALUE",
-        "--ws-port VALUE",
-        "--xhttp-port VALUE"
+        {
+          "name": "allow-non-loopback",
+          "type": "bool"
+        },
+        {
+          "name": "backend",
+          "type": "value"
+        },
+        {
+          "name": "cert",
+          "type": "value"
+        },
+        {
+          "name": "cert-key",
+          "type": "value"
+        },
+        {
+          "name": "domain",
+          "type": "value"
+        },
+        {
+          "name": "email",
+          "type": "value"
+        },
+        {
+          "name": "flow",
+          "type": "value"
+        },
+        {
+          "name": "force",
+          "type": "bool"
+        },
+        {
+          "name": "fragments-out",
+          "type": "value"
+        },
+        {
+          "name": "from-config",
+          "type": "value"
+        },
+        {
+          "name": "grpc-port",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "listen",
+          "type": "value"
+        },
+        {
+          "name": "mode",
+          "type": "value"
+        },
+        {
+          "name": "nginx-bin",
+          "type": "value"
+        },
+        {
+          "name": "nginx-out",
+          "type": "value"
+        },
+        {
+          "name": "out",
+          "type": "value"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "port",
+          "type": "value"
+        },
+        {
+          "name": "private-key",
+          "type": "value"
+        },
+        {
+          "name": "private-key-file",
+          "type": "value"
+        },
+        {
+          "name": "public-port",
+          "type": "value"
+        },
+        {
+          "name": "redirect-port",
+          "type": "value"
+        },
+        {
+          "name": "role",
+          "type": "value"
+        },
+        {
+          "name": "server-names",
+          "type": "value"
+        },
+        {
+          "name": "service-name",
+          "type": "value"
+        },
+        {
+          "name": "short-id",
+          "type": "value"
+        },
+        {
+          "name": "target",
+          "type": "value"
+        },
+        {
+          "name": "transport",
+          "type": "value"
+        },
+        {
+          "name": "unknown-sni-policy",
+          "type": "value"
+        },
+        {
+          "name": "uuid",
+          "type": "value"
+        },
+        {
+          "name": "uuid5",
+          "type": "value"
+        },
+        {
+          "name": "ws-port",
+          "type": "value"
+        },
+        {
+          "name": "xhttp-port",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1945,15 +4420,42 @@
     {
       "path": "xray guard set",
       "flags": [
-        "--container",
-        "--decoy-cert VALUE",
-        "--decoy-domain VALUE",
-        "--decoy-ip VALUE",
-        "--decoy-key VALUE",
-        "--dry-run",
-        "--help",
-        "--json",
-        "--policy VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "decoy-cert",
+          "type": "value"
+        },
+        {
+          "name": "decoy-domain",
+          "type": "value"
+        },
+        {
+          "name": "decoy-ip",
+          "type": "value"
+        },
+        {
+          "name": "decoy-key",
+          "type": "value"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "policy",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1962,8 +4464,14 @@
     {
       "path": "xray guard show",
       "flags": [
-        "--help",
-        "--json"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -1972,45 +4480,162 @@
     {
       "path": "xray install",
       "flags": [
-        "--allow-non-loopback",
-        "--backend VALUE",
-        "--binary VALUE",
-        "--cert VALUE",
-        "--cert-key VALUE",
-        "--container",
-        "--domain VALUE",
-        "--email VALUE",
-        "--external-nginx-managed",
-        "--flow VALUE",
-        "--grpc-port VALUE",
-        "--help",
-        "--json",
-        "--keep-config",
-        "--listen VALUE",
-        "--listen-port VALUE",
-        "--local-ip VALUE",
-        "--mode VALUE",
-        "--nginx-bin VALUE",
-        "--no-freedom-allow-rule",
-        "--no-service",
-        "--path VALUE",
-        "--port VALUE",
-        "--private-key VALUE",
-        "--private-key-file VALUE",
-        "--public-port VALUE",
-        "--redirect-port VALUE",
-        "--rewrite-config",
-        "--role VALUE",
-        "--server-names VALUE",
-        "--service-name VALUE",
-        "--short-id VALUE",
-        "--target VALUE",
-        "--transport VALUE",
-        "--unknown-sni-policy VALUE",
-        "--uuid VALUE",
-        "--uuid5 VALUE",
-        "--ws-port VALUE",
-        "--xhttp-port VALUE"
+        {
+          "name": "allow-non-loopback",
+          "type": "bool"
+        },
+        {
+          "name": "backend",
+          "type": "value"
+        },
+        {
+          "name": "binary",
+          "type": "value"
+        },
+        {
+          "name": "cert",
+          "type": "value"
+        },
+        {
+          "name": "cert-key",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "domain",
+          "type": "value"
+        },
+        {
+          "name": "email",
+          "type": "value"
+        },
+        {
+          "name": "external-nginx-managed",
+          "type": "bool"
+        },
+        {
+          "name": "flow",
+          "type": "value"
+        },
+        {
+          "name": "grpc-port",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "keep-config",
+          "type": "bool"
+        },
+        {
+          "name": "listen",
+          "type": "value"
+        },
+        {
+          "name": "listen-port",
+          "type": "value"
+        },
+        {
+          "name": "local-ip",
+          "type": "value"
+        },
+        {
+          "name": "mode",
+          "type": "value"
+        },
+        {
+          "name": "nginx-bin",
+          "type": "value"
+        },
+        {
+          "name": "no-freedom-allow-rule",
+          "type": "bool"
+        },
+        {
+          "name": "no-service",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "port",
+          "type": "value"
+        },
+        {
+          "name": "private-key",
+          "type": "value"
+        },
+        {
+          "name": "private-key-file",
+          "type": "value"
+        },
+        {
+          "name": "public-port",
+          "type": "value"
+        },
+        {
+          "name": "redirect-port",
+          "type": "value"
+        },
+        {
+          "name": "rewrite-config",
+          "type": "bool"
+        },
+        {
+          "name": "role",
+          "type": "value"
+        },
+        {
+          "name": "server-names",
+          "type": "value"
+        },
+        {
+          "name": "service-name",
+          "type": "value"
+        },
+        {
+          "name": "short-id",
+          "type": "value"
+        },
+        {
+          "name": "target",
+          "type": "value"
+        },
+        {
+          "name": "transport",
+          "type": "value"
+        },
+        {
+          "name": "unknown-sni-policy",
+          "type": "value"
+        },
+        {
+          "name": "uuid",
+          "type": "value"
+        },
+        {
+          "name": "uuid5",
+          "type": "value"
+        },
+        {
+          "name": "ws-port",
+          "type": "value"
+        },
+        {
+          "name": "xhttp-port",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -2019,10 +4644,22 @@
     {
       "path": "xray logs clean",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--yes"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2031,9 +4668,18 @@
     {
       "path": "xray logs rotate",
       "flags": [
-        "--container",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2042,11 +4688,26 @@
     {
       "path": "xray logs show",
       "flags": [
-        "--follow",
-        "--help",
-        "--json",
-        "--kind VALUE",
-        "--lines VALUE"
+        {
+          "name": "follow",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "kind",
+          "type": "value"
+        },
+        {
+          "name": "lines",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2055,16 +4716,46 @@
     {
       "path": "xray nginx-files",
       "flags": [
-        "--container",
-        "--content VALUE",
-        "--firewall",
-        "--help",
-        "--host VALUE",
-        "--json",
-        "--name VALUE",
-        "--port VALUE",
-        "--upstream VALUE",
-        "--weight VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "content",
+          "type": "value"
+        },
+        {
+          "name": "firewall",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "host",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "name",
+          "type": "value"
+        },
+        {
+          "name": "port",
+          "type": "value"
+        },
+        {
+          "name": "upstream",
+          "type": "value"
+        },
+        {
+          "name": "weight",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2073,9 +4764,18 @@
     {
       "path": "xray recover",
       "flags": [
-        "--container",
-        "--help",
-        "--json"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2084,19 +4784,54 @@
     {
       "path": "xray reinstall",
       "flags": [
-        "--container",
-        "--dir VALUE",
-        "--dry-run",
-        "--edit",
-        "--help",
-        "--json",
-        "--json",
-        "--nginx VALUE",
-        "--service VALUE",
-        "--set VALUE",
-        "--skip-validate",
-        "--validator VALUE",
-        "--yes"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dir",
+          "type": "value"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "edit",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "nginx",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "set",
+          "type": "value"
+        },
+        {
+          "name": "skip-validate",
+          "type": "bool"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -2105,13 +4840,34 @@
     {
       "path": "xray relay",
       "flags": [
-        "--force",
-        "--help",
-        "--json",
-        "--listen-address VALUE",
-        "--listen-port VALUE",
-        "--out VALUE",
-        "--target VALUE"
+        {
+          "name": "force",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "listen-address",
+          "type": "value"
+        },
+        {
+          "name": "listen-port",
+          "type": "value"
+        },
+        {
+          "name": "out",
+          "type": "value"
+        },
+        {
+          "name": "target",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2120,16 +4876,46 @@
     {
       "path": "xray share",
       "flags": [
-        "--help",
-        "--host VALUE",
-        "--inbound VALUE",
-        "--json",
-        "--path VALUE",
-        "--public-port VALUE",
-        "--public-security VALUE",
-        "--qr",
-        "--user VALUE",
-        "--write-info"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "host",
+          "type": "value"
+        },
+        {
+          "name": "inbound",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "public-port",
+          "type": "value"
+        },
+        {
+          "name": "public-security",
+          "type": "value"
+        },
+        {
+          "name": "qr",
+          "type": "bool"
+        },
+        {
+          "name": "user",
+          "type": "value"
+        },
+        {
+          "name": "write-info",
+          "type": "bool"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2138,10 +4924,22 @@
     {
       "path": "xray target-probe",
       "flags": [
-        "--help",
-        "--host VALUE",
-        "--json",
-        "--port VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "host",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "port",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2150,10 +4948,22 @@
     {
       "path": "xray tls",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--version VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "version",
+          "type": "value"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -2162,11 +4972,26 @@
     {
       "path": "xray traffic",
       "flags": [
-        "--duration VALUE",
-        "--help",
-        "--interface VALUE",
-        "--json",
-        "--port VALUE"
+        {
+          "name": "duration",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "interface",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "port",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2175,11 +5000,26 @@
     {
       "path": "xray uninstall",
       "flags": [
-        "--container",
-        "--help",
-        "--json",
-        "--keep-nginx-conf",
-        "--purge"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "keep-nginx-conf",
+          "type": "bool"
+        },
+        {
+          "name": "purge",
+          "type": "bool"
+        }
       ],
       "mutating": true,
       "supportsJson": true,
@@ -2188,24 +5028,78 @@
     {
       "path": "xray user add",
       "flags": [
-        "--api-server VALUE",
-        "--container",
-        "--email VALUE",
-        "--experimental-hot",
-        "--fault VALUE",
-        "--flow VALUE",
-        "--help",
-        "--inbound VALUE",
-        "--json",
-        "--level VALUE",
-        "--managed-systemd",
-        "--path VALUE",
-        "--sandbox VALUE",
-        "--service VALUE",
-        "--short-id VALUE",
-        "--uuid VALUE",
-        "--validator VALUE",
-        "--xray VALUE"
+        {
+          "name": "api-server",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "email",
+          "type": "value"
+        },
+        {
+          "name": "experimental-hot",
+          "type": "bool"
+        },
+        {
+          "name": "fault",
+          "type": "value"
+        },
+        {
+          "name": "flow",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "inbound",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "level",
+          "type": "value"
+        },
+        {
+          "name": "managed-systemd",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "short-id",
+          "type": "value"
+        },
+        {
+          "name": "uuid",
+          "type": "value"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        },
+        {
+          "name": "xray",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2214,20 +5108,62 @@
     {
       "path": "xray user email",
       "flags": [
-        "--container",
-        "--dry-run",
-        "--email VALUE",
-        "--fault VALUE",
-        "--help",
-        "--inbound VALUE",
-        "--json",
-        "--managed-systemd",
-        "--new-email VALUE",
-        "--path VALUE",
-        "--sandbox VALUE",
-        "--service VALUE",
-        "--uuid VALUE",
-        "--validator VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "email",
+          "type": "value"
+        },
+        {
+          "name": "fault",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "inbound",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "managed-systemd",
+          "type": "bool"
+        },
+        {
+          "name": "new-email",
+          "type": "value"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "uuid",
+          "type": "value"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2236,10 +5172,22 @@
     {
       "path": "xray user list",
       "flags": [
-        "--help",
-        "--inbound VALUE",
-        "--json",
-        "--path VALUE"
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "inbound",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2248,24 +5196,78 @@
     {
       "path": "xray user remove",
       "flags": [
-        "--api-server VALUE",
-        "--container",
-        "--email VALUE",
-        "--experimental-hot",
-        "--fault VALUE",
-        "--flow VALUE",
-        "--help",
-        "--inbound VALUE",
-        "--json",
-        "--level VALUE",
-        "--managed-systemd",
-        "--path VALUE",
-        "--sandbox VALUE",
-        "--service VALUE",
-        "--short-id VALUE",
-        "--uuid VALUE",
-        "--validator VALUE",
-        "--xray VALUE"
+        {
+          "name": "api-server",
+          "type": "value"
+        },
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "email",
+          "type": "value"
+        },
+        {
+          "name": "experimental-hot",
+          "type": "bool"
+        },
+        {
+          "name": "fault",
+          "type": "value"
+        },
+        {
+          "name": "flow",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "inbound",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "level",
+          "type": "value"
+        },
+        {
+          "name": "managed-systemd",
+          "type": "bool"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "short-id",
+          "type": "value"
+        },
+        {
+          "name": "uuid",
+          "type": "value"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        },
+        {
+          "name": "xray",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2274,21 +5276,66 @@
     {
       "path": "xray user uuid",
       "flags": [
-        "--container",
-        "--dry-run",
-        "--email VALUE",
-        "--fault VALUE",
-        "--help",
-        "--inbound VALUE",
-        "--json",
-        "--managed-systemd",
-        "--new-uuid VALUE",
-        "--path VALUE",
-        "--sandbox VALUE",
-        "--service VALUE",
-        "--uuid VALUE",
-        "--uuid5 VALUE",
-        "--validator VALUE"
+        {
+          "name": "container",
+          "type": "bool"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool"
+        },
+        {
+          "name": "email",
+          "type": "value"
+        },
+        {
+          "name": "fault",
+          "type": "value"
+        },
+        {
+          "name": "help",
+          "type": "bool"
+        },
+        {
+          "name": "inbound",
+          "type": "value"
+        },
+        {
+          "name": "json",
+          "type": "bool"
+        },
+        {
+          "name": "managed-systemd",
+          "type": "bool"
+        },
+        {
+          "name": "new-uuid",
+          "type": "value"
+        },
+        {
+          "name": "path",
+          "type": "value"
+        },
+        {
+          "name": "sandbox",
+          "type": "value"
+        },
+        {
+          "name": "service",
+          "type": "value"
+        },
+        {
+          "name": "uuid",
+          "type": "value"
+        },
+        {
+          "name": "uuid5",
+          "type": "value"
+        },
+        {
+          "name": "validator",
+          "type": "value"
+        }
       ],
       "mutating": false,
       "supportsJson": true,
@@ -2296,28 +5343,11 @@
     }
   ],
   "config": {
-    "runtimeConfig": "/etc/idleleo/conf/xray/config.json",
-    "overlayFile": "/etc/idleleo/conf/xray/overlay.json",
-    "manifestFile": "/etc/idleleo/conf/xray/manifest.json",
-    "metadataFile": "/etc/idleleo/v1/metadata.json",
+    "configPath": "/etc/idleleo/conf/xray/config.json",
+    "overlayPath": "/etc/idleleo/conf/xray/overlay.json",
+    "manifestPath": "/etc/idleleo/conf/xray/manifest.json",
+    "metadataPath": "/etc/idleleo/v1/metadata.json",
     "ownership": "managed",
-    "reservedInboundTags": [
-      "VLESS-Reality-in",
-      "VLESS-ws-in",
-      "VLESS-gRPC-in",
-      "VLESS-xhttp-in",
-      "api"
-    ],
-    "reservedOutboundTags": [
-      "direct",
-      "blocked"
-    ],
-    "reservedPorts": [
-      9403,
-      9404,
-      9443,
-      9444
-    ],
     "allowedKeys": [
       "dns",
       "routing",
@@ -2337,27 +5367,58 @@
       "stats",
       "transport"
     ],
+    "reservedInboundTags": [
+      "VLESS-Reality-in",
+      "VLESS-ws-in",
+      "VLESS-gRPC-in",
+      "VLESS-xhttp-in",
+      "api"
+    ],
+    "reservedOutboundTags": [
+      "direct",
+      "blocked"
+    ],
+    "reservedPorts": [
+      9403,
+      9404,
+      9443,
+      9444
+    ],
+    "mergeRules": {
+      "routing.rules": "append-before-fallback",
+      "outbounds": "append",
+      "inbounds": "append",
+      "dns": "shallow-merge"
+    },
     "overlaySchemaVersion": 1
   },
   "exitCodes": {
-    "conflict": 7,
-    "corrupt": 4,
-    "locked": 7,
-    "notFound": 3,
-    "ok": 0,
-    "permission": 6,
-    "rollback": 10,
-    "service": 9,
-    "usage": 2,
-    "validation": 8
+    "0": "ok",
+    "1": "error",
+    "10": "recovery-failed",
+    "12": "unsupported",
+    "13": "io-error",
+    "2": "usage-or-unconfirmed",
+    "3": "not-found",
+    "4": "corrupt",
+    "5": "schema-too-new",
+    "6": "permission",
+    "7": "conflict-drift-or-managed-violation",
+    "8": "validation-failed",
+    "9": "service-failed"
   },
   "globalFlags": [
-    "--root VALUE",
-    "--lang VALUE",
-    "--json",
-    "--help",
-    "--version"
-  ],
-  "schemaVersion": 1,
-  "version": "v0.0.0-20261225141755-76f767772556+dirty"
+    {
+      "name": "root",
+      "type": "value"
+    },
+    {
+      "name": "lang",
+      "type": "value"
+    },
+    {
+      "name": "json",
+      "type": "bool"
+    }
+  ]
 }

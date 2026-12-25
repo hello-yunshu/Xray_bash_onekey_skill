@@ -28,12 +28,26 @@ fields, ports or transports.
 idleleo --lang en xray config validate --file /tmp/overlay.json --json
 idleleo --lang en xray config diff --file /tmp/overlay.json --json
 idleleo --lang en xray config apply --file /tmp/overlay.json --dry-run --json
-idleleo --lang en xray config apply --file /tmp/overlay.json --json
+idleleo --lang en xray config apply --file /tmp/overlay.json --yes --json
 idleleo --lang en status --json
 ```
 
 Only run the last two lines after the user confirms the diff summary
-(`changed`, entries count, `restart`, `disconnect`, warnings).
+(`changed`, entries count, `restart`, `disconnect`, warnings). Non-dry-run
+`apply` requires `--yes`; omitting it exits 2 before reading or writing any file.
+`--dry-run` never needs `--yes`. `validate`, `diff` and `overlay show` are read-only.
+
+The apply transaction takes the update lock, converges any pending change journal
+under that lock (`warnings` gains `recovered pending journal`; failure exits 10
+without changing `config.json`), validates with `xray -test` (failure exits 8 and
+writes nothing), backs up the previous files to `edit-<timestamp>/` (the old
+`manifest.json` stays byte-identical; backup details live in `apply.json`), then
+commits. If rollback itself fails, the CLI exits 10: keep `backupDir`, report
+`failurePoint`, and restore manually — do not run `backup recover` for a config
+edit/apply rollback failure.
+
+Mode limits: `relay` and `tls-direct` installations have no overlay support;
+`validate`/`diff`/`apply`/`rebaseline` there exit 12 with no disk writes.
 
 ## Template 1 — Route selected domains to a custom outbound
 
@@ -162,10 +176,31 @@ If the user (or another tool) edited `config.json` directly, `status --json` rep
 
 ```bash
 idleleo --lang en xray config overlay show --json
-idleleo --lang en xray config rebaseline --accept --reason "manual config edit reviewed by user" --json
+idleleo --lang en xray config rebaseline --accept --yes --reason "manual config edit reviewed by user" --json
 idleleo --lang en status --json
 ```
+
+`--accept` and `--yes` are both mandatory (missing either exits 2); a pending
+transaction journal makes rebaseline exit 7.
 
 `rebaseline` only accepts the current file as the new baseline; it does not repair
 divergence from the managed core. If `managedDiff` is non-empty, tell the user that
 managed edits may keep refusing until the change is moved into the overlay.
+
+## Ownership and edge cases
+
+- **`ownership=manual`**: every manager command that rewrites `config.json` exits 2
+  with `config ownership is manual` and leaves files unchanged. Read-only commands
+  and `--dry-run` still work. `xray config rebaseline --accept --yes` is the only
+  way back to `managed`.
+- **Corrupt `overlay.json`**: `overlay show --json` still exits 0 and emits valid
+  JSON with `present=true`, `pending=true`, no `overlay` body, empty `sha256`, and
+  a `warnings` entry starting `overlay-invalid`. Fix the file, then re-apply.
+- **Missing Xray binary**: `validate` fails closed — exit 8 with `valid=false`,
+  `checkedWith=unavailable` and `errors[].code=xray-binary-missing`.
+- **Non-loopback overlay**: approval is checked on `validate`/`diff`/`apply --file`
+  via `--allow-non-loopback`. Once applied, later `xray config edit` runs keep the
+  approved non-loopback listener instead of rejecting the existing overlay.
+- **`status --json`**: `overlay.pending=true` with warning `overlay-pending-compile`
+  when `overlay.json` changed on disk without apply; `overlay-invalid` when it is
+  corrupt; `ownership` reports `managed|manual`.

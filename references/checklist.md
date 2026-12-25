@@ -23,10 +23,12 @@ All P0 items must pass before reporting success.
 
 - [ ] **Read before write** — `status --json` and (for overlay) `xray config overlay show --json` were read first
 - [ ] **Preview shown** — `--dry-run --json`, or `validate` + `diff` output, was shown to the user
-- [ ] **User confirmed** — explicit confirmation before `--yes`
+- [ ] **User confirmed** — explicit confirmation before `--yes`; non-dry-run `xray config apply` and `xray config rebaseline` carry `--yes` (plain apply without it exits 2 with zero writes)
+- [ ] **Contract probed** — `capabilities --json` read top-level `exitCodes`, `config.*` and `commands[].flags[].name/type`; `ownership` is `managed` (manual rejects every config writer with exit 2)
+- [ ] **Mode supported** — not a `relay`/`tls-direct` install (overlay exits 12 there); Xray binary present (validate fails closed with exit 8, `checkedWith=unavailable`, otherwise)
 - [ ] **Apply succeeded** — exit 0, `applied: true` (overlay) or `changed` fields as expected
 - [ ] **Disk consistent** — `idleleo --lang en status --json` still exits 0 with empty `drift` after the change
-- [ ] **Backup noted** — `backupDir` reported to the user (or a fresh `backup create` was made)
+- [ ] **Backup noted** — `backupDir` reported to the user (or a fresh `backup create` was made). After an apply failure verify `failurePoint`; if rollback also failed (exit 10) keep `backupDir` and restore manually — do not run `backup recover` for config edit/apply rollback failures
 
 ## P1 — Should Pass
 
