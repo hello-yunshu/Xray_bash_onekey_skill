@@ -51,7 +51,7 @@ Exit codes and their meaning are listed in `references/exit-codes.md`.
 **Fix:** explain the change and the risk. With explicit user approval run `idleleo --lang en xray config rebaseline --accept --yes --reason "<why>" --json` (`--accept` and `--yes` are both mandatory; a pending transaction journal makes it exit 7). If the user wants the old behavior back, restore from a backup (`backup restore --dry-run --json` first). Never edit the config to match the sha.
 
 ### Exit 2 with `config ownership is manual`
-**Symptom:** any command that rewrites `config.json` (config apply/edit, block apply/off, user add/remove/uuid/email, api enable, stats enable/disable/repair-listen/cleanup-legacy, etc.) exits 2 with `config ownership is manual`; files are unchanged.
+**Symptom:** any command that rewrites `config.json` (config apply/edit, block apply/off, user add/remove/uuid/email, api enable, stats enable/disable/repair-listen, etc.) exits 2 with `config ownership is manual`; files are unchanged.
 **Cause:** metadata declares `ownership=manual` — the operator owns `config.json`.
 **Fix:** read-only commands and `--dry-run` remain available. Only after explicit user approval run `idleleo --lang en xray config rebaseline --accept --yes --reason "<why>" --json` to return to `managed`; otherwise the user maintains `config.json` manually and managed write commands stay blocked.
 

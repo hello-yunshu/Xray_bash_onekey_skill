@@ -63,7 +63,7 @@ Other `xray config edit` flags: `--listen`, `--public-port`, `--redirect-port`, 
 Overlay notes:
 - `validate`, `diff`, `overlay show` and `apply --dry-run` are read-only and never need `--yes`; all three cost nothing on disk.
 - `apply` (non-dry-run) and `rebaseline` require `--yes`; missing `--yes` exits 2 before reading or writing any file.
-- `ownership=manual` rejects every command that rewrites `config.json` (config apply/edit, block apply/off, user add/remove/uuid/email, api enable, stats enable/disable/repair-listen/cleanup-legacy, etc.) with exit 2 and `config ownership is manual`; only read-only commands, `--dry-run`, and `rebaseline --accept --yes` work.
+- `ownership=manual` rejects every command that rewrites `config.json` (config apply/edit, block apply/off, user add/remove/uuid/email, api enable, stats enable/disable/repair-listen, etc.) with exit 2 and `config ownership is manual`; only read-only commands, `--dry-run`, and `rebaseline --accept --yes` work.
 - `relay` and `tls-direct` installations do not support overlay: validate/diff/apply/rebaseline exit 12 with a message naming the unsupported mode and leave disk untouched.
 - On corrupt on-disk `overlay.json`, `overlay show --json` still exits 0 with valid JSON (`present=true`, `pending=true`, `warnings` contains `overlay-invalid`, no raw overlay); `validate` fails closed with exit 8 and `checkedWith=unavailable` if the Xray binary is missing.
 
